@@ -14,7 +14,8 @@
             --surface-alt: #F2EFE9;
             --text: #111111;
             --muted: #555550;
-            --border: #E2DDD3;
+            --border: #D6D0C4;
+            --border-strong: #111111;
             --accent: #9A7218;
         }
 
@@ -41,40 +42,57 @@
         }
 
         header, section, footer { position: relative; z-index: 1; }
-        .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+        .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
 
         /* Nav */
         header {
             position: sticky;
             top: 0;
             z-index: 40;
-            background: rgba(250, 248, 244, 0.92);
-            backdrop-filter: blur(10px);
+            background: rgba(250, 248, 244, 0.94);
+            backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border);
         }
         .nav-inner {
-            height: 60px;
+            height: 58px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
-        .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+        .brand {
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-mark {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--text);
+        }
         .nav-links {
             display: flex;
-            gap: 24px;
-            font-size: 13px;
+            gap: 28px;
+            font-size: 12px;
             font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
             color: var(--muted);
         }
         .nav-links a:hover { color: var(--text); }
         .menu-btn {
             display: none;
             background: var(--surface);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-strong);
             color: var(--text);
             padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 12px;
+            border-radius: 0;
+            font-size: 11px;
+            text-transform: uppercase;
             cursor: pointer;
         }
         .mobile-nav {
@@ -84,57 +102,64 @@
             border-bottom: 1px solid var(--border);
             background: var(--bg);
             gap: 10px;
-            font-size: 14px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
         .mobile-nav.open { display: flex; }
 
         /* Sections */
-        section { padding: 84px 0; border-bottom: 1px solid var(--border); }
+        section { padding: 80px 0; border-bottom: 1px solid var(--border); }
         .meta-strip {
-            display: flex;
+            display: inline-flex;
             flex-wrap: wrap;
-            gap: 10px 18px;
+            gap: 12px;
             font-size: 11px;
             color: var(--muted);
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
+            padding: 4px 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
         }
-        .meta-strip span::before { content: "• "; color: var(--accent); }
+        .meta-strip span::before { content: "/ "; color: var(--accent); }
         .meta-strip span:first-child::before { content: ""; }
 
         h1 {
             font-size: clamp(2.4rem, 5vw, 3.6rem);
-            line-height: 1.08;
+            line-height: 1.06;
             letter-spacing: -0.03em;
             font-weight: 800;
         }
         h2 {
-            font-size: clamp(1.65rem, 3vw, 2.2rem);
-            line-height: 1.2;
+            font-size: clamp(1.65rem, 3vw, 2.15rem);
+            line-height: 1.18;
             letter-spacing: -0.02em;
             font-weight: 700;
         }
-        h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
-        .lead { color: var(--muted); font-size: 1.05rem; margin-top: 12px; max-width: 640px; }
+        h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+        .lead { color: var(--muted); font-size: 1.02rem; margin-top: 12px; max-width: 640px; }
 
-        .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 16px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 0;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
             cursor: pointer;
-            border: 1px solid var(--text);
-            transition: all 0.15s ease;
+            border: 1px solid var(--border-strong);
+            transition: background 0.15s ease, color 0.15s ease;
         }
         .btn-primary { background: var(--text); color: var(--bg); }
-        .btn-primary:hover { opacity: 0.88; }
+        .btn-primary:hover { background: #2B2B2A; }
         .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
-        .btn-secondary:hover { border-color: var(--text); }
+        .btn-secondary:hover { border-color: var(--border-strong); }
 
         /* Hero */
         .hero-grid {
@@ -146,12 +171,12 @@
         .portrait-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 16px;
+            border-radius: 0;
+            padding: 12px;
         }
         .portrait-wrap {
             aspect-ratio: 4 / 3;
-            border-radius: 10px;
+            border-radius: 0;
             overflow: hidden;
             background: var(--surface-alt);
             border: 1px solid var(--border);
@@ -161,22 +186,24 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 12px;
+            padding-top: 10px;
             font-size: 11px;
             color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
         /* Flagship Discovery Card */
         .flagship-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: 0;
             overflow: hidden;
             margin-top: 28px;
             margin-bottom: 56px;
         }
         .flagship-head {
-            padding: 24px 28px;
+            padding: 22px 26px;
             background: var(--surface-alt);
             border-bottom: 1px solid var(--border);
             display: flex;
@@ -186,7 +213,7 @@
             flex-wrap: wrap;
         }
         .flagship-body {
-            padding: 28px;
+            padding: 26px;
             display: grid;
             grid-template-columns: 1.3fr 0.95fr;
             gap: 32px;
@@ -197,15 +224,27 @@
             padding-top: 20px;
             border-top: 1px solid var(--border);
         }
-        .case-section h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+        .case-section h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
         .case-section p { font-size: 0.95rem; color: var(--text); }
-        .case-section p + p { margin-top: 10px; }
+        .case-section ul {
+            padding-left: 18px;
+            display: grid;
+            gap: 6px;
+            font-size: 0.94rem;
+            color: var(--text);
+        }
 
-        .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
         .tag {
             font-size: 11px;
-            padding: 3px 8px;
-            border-radius: 5px;
+            padding: 2px 8px;
+            border-radius: 0;
             background: var(--surface);
             border: 1px solid var(--border);
             color: var(--muted);
@@ -215,19 +254,21 @@
         .media-box {
             background: var(--surface-alt);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px;
+            border-radius: 0;
+            padding: 14px;
         }
         .tab-bar {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+            gap: 4px;
             margin-bottom: 12px;
         }
         .tab-btn {
             padding: 7px 6px;
-            border-radius: 7px;
+            border-radius: 0;
             font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--muted);
@@ -238,11 +279,11 @@
             background: var(--text);
             color: var(--bg);
             border-color: var(--text);
-            font-weight: 500;
+            font-weight: 600;
         }
         .media-frame {
             aspect-ratio: 16 / 9;
-            border-radius: 8px;
+            border-radius: 0;
             overflow: hidden;
             border: 1px solid var(--border);
             background: var(--surface);
@@ -255,24 +296,27 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.2s ease;
         }
-        .media-frame:hover img { transform: scale(1.02); }
         .zoom-hint {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             font-size: 12px;
             color: var(--muted);
         }
         .zoom-btn {
-            background: none;
-            border: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
             color: var(--text);
-            font-size: 11px;
-            text-decoration: underline;
+            padding: 3px 8px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             cursor: pointer;
+            flex-shrink: 0;
         }
+        .zoom-btn:hover { border-color: var(--border-strong); }
         .hidden { display: none !important; }
 
         /* Projects List / Grid */
@@ -284,14 +328,16 @@
             flex-wrap: wrap;
             margin-bottom: 24px;
         }
-        .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filters { display: flex; flex-wrap: wrap; gap: 6px; }
         .filter-btn {
             padding: 6px 12px;
-            border-radius: 7px;
+            border-radius: 0;
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             cursor: pointer;
         }
         .filter-btn.active {
@@ -307,12 +353,13 @@
         .proj-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 0;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
+        .proj-card:hover { border-color: var(--border-strong); }
         .proj-img {
             aspect-ratio: 16 / 9;
             background: var(--surface-alt);
@@ -321,18 +368,20 @@
         }
         .proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .proj-content { padding: 18px 20px; }
-        .proj-meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+        .proj-meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
         .proj-content p { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
         .proj-action { padding: 0 20px 18px; }
         .proj-btn {
             width: 100%;
             padding: 9px 12px;
-            border-radius: 8px;
+            border-radius: 0;
             border: 1px solid var(--border);
             background: var(--surface-alt);
             color: var(--text);
-            font-size: 12px;
-            font-weight: 500;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             cursor: pointer;
         }
         .proj-btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -345,14 +394,14 @@
             align-items: start;
         }
         .prose p + p { margin-top: 12px; }
-        .prose h3 { margin-top: 22px; margin-bottom: 6px; font-size: 1.05rem; }
+        .prose h3 { margin-top: 22px; margin-bottom: 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; }
         .prose h3:first-child { margin-top: 0; }
         .pitch-box {
             margin-top: 28px;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
-            border-radius: 10px;
+            border-left: 3px solid var(--text);
+            border-radius: 0;
             padding: 20px 24px;
         }
         .pitch-head {
@@ -366,7 +415,7 @@
         .info-box {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 0;
             padding: 15px;
             font-size: 0.9rem;
         }
@@ -380,7 +429,7 @@
         .road-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 0;
             padding: 18px;
             display: flex;
             flex-direction: column;
@@ -388,13 +437,13 @@
         }
         .road-card.current { border: 2px solid var(--text); }
         .road-card ul { list-style: none; margin-top: 10px; display: grid; gap: 7px; font-size: 0.88rem; color: var(--muted); }
-        .road-foot { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+        .road-foot { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); text-transform: uppercase; }
 
         /* Resume */
         .resume-paper {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 0;
             margin-top: 24px;
             overflow: hidden;
         }
@@ -424,7 +473,7 @@
             position: fixed;
             inset: 0;
             z-index: 60;
-            background: rgba(17, 17, 17, 0.6);
+            background: rgba(17, 17, 17, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -432,8 +481,8 @@
         }
         .modal-box {
             background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 0;
             max-width: 660px;
             width: 100%;
             max-height: 88vh;
@@ -441,8 +490,8 @@
         }
         .lightbox-box {
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 0;
             max-width: 980px;
             width: 100%;
             max-height: 92vh;
@@ -465,7 +514,7 @@
             width: auto;
             height: auto;
             object-fit: contain;
-            border-radius: 8px;
+            border-radius: 0;
             border: 1px solid var(--border);
             background: var(--surface);
         }
@@ -491,20 +540,22 @@
         }
         .modal-close {
             background: var(--surface-alt);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-strong);
             color: var(--text);
             padding: 5px 10px;
-            border-radius: 6px;
+            border-radius: 0;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 11px;
+            text-transform: uppercase;
             flex-shrink: 0;
         }
+        .modal-close:hover { background: var(--text); color: var(--bg); }
         .modal-body { padding: 22px; display: grid; gap: 14px; }
-        .modal-img { width: 100%; height: 210px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+        .modal-img { width: 100%; height: 210px; object-fit: cover; border-radius: 0; border: 1px solid var(--border); }
         .modal-step {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 0;
             padding: 14px;
             font-size: 0.92rem;
         }
@@ -542,8 +593,8 @@
 
     <header>
         <div class="container nav-inner">
-            <a href="#welcome" class="brand">Bryan Lin</a>
-            <nav class="nav-links">
+            <a href="#welcome" class="brand"><span class="brand-mark"></span>Bryan Lin</a>
+            <nav class="nav-links mono">
                 <a href="#projects">Projects</a>
                 <a href="#about">About</a>
                 <a href="#roadmap">Roadmap</a>
@@ -551,7 +602,7 @@
             </nav>
             <button class="menu-btn mono" id="mobile-toggle">Menu</button>
         </div>
-        <div class="mobile-nav" id="mobile-nav">
+        <div class="mobile-nav mono" id="mobile-nav">
             <a href="#projects" class="m-link">Projects</a>
             <a href="#about" class="m-link">About</a>
             <a href="#roadmap" class="m-link">Roadmap</a>
@@ -569,9 +620,9 @@
                 </div>
                 <h1>Bryan Lin</h1>
                 <p class="lead">
-                    I integrate custom circuit boards, embedded firmware, and signal processing to build testable physical hardware. Currently an ECE student at <strong>Georgia Tech</strong> and electrical team member on <strong>HyTech Racing</strong>.
+                    I integrate custom circuit boards, embedded firmware, and signal processing to build testable physical hardware. Currently an ECE student at Georgia Tech and electrical team member on HyTech Racing.
                 </p>
-                <div class="btn-row">
+                <div class="btn-row mono">
                     <a href="#projects" class="btn btn-primary">View Projects →</a>
                     <a href="#resume" class="btn btn-secondary">Resume</a>
                 </div>
@@ -621,7 +672,7 @@
 
                         <div class="case-section">
                             <h4>Project Progress</h4>
-                            <ul style="padding-left:18px;display:grid;gap:6px;font-size:0.95rem;color:var(--text);">
+                            <ul>
                                 <li>Built custom schematic symbols and footprints in Altium Designer using 200 mil pin lengths, 100 mil grid spacing, grouped power/ground pins, and active-low <code class="mono">R\E\S\E\T\</code> notation.</li>
                                 <li>Captured the full schematic with USB-C <code class="mono">5.1kΩ</code> CC pull-down resistors, the LM555 RC timing network, a <code class="mono">100nF</code> decoupling capacitor, and six Kingbright APT1608SYCK-J3-PRV 0603 LED branches.</li>
                                 <li>Imported the schematic into the PCB layout editor, placed components, verified 3D clearances, routed traces with a ground plane pour, and passed Design Rule Checks (DRC).</li>
@@ -631,7 +682,7 @@
 
                         <div class="case-section">
                             <h4>Project Successes and Failures</h4>
-                            <ul style="padding-left:18px;display:grid;gap:6px;font-size:0.95rem;color:var(--text);">
+                            <ul>
                                 <li>Successes: Completed a clean schematic-to-PCB transfer with zero DRC errors, achieved uniform LED illumination over USB-C, and finished a board that worked for both HyTech onboarding and ECE 1100.</li>
                                 <li>Roadblocks &amp; mistakes: Ensured custom symbol pins and footprints matched without wiring or land-pattern mismatches, verified schematic details like USB-C CC pull-downs and RC timing values, and carefully hand-soldered small 0603 SMD parts without bridging pads or overheating components.</li>
                             </ul>
@@ -639,7 +690,7 @@
 
                         <div class="case-section">
                             <h4>ECE Skills Gained</h4>
-                            <ul style="padding-left:18px;display:grid;gap:6px;font-size:0.95rem;color:var(--text);">
+                            <ul>
                                 <li>Altium Designer schematic capture, custom symbol/footprint creation, and library management</li>
                                 <li>PCB component placement, trace routing, ground plane pouring, and DRC verification</li>
                                 <li>BOM and manufacturing file preparation for PCB fabrication</li>
@@ -731,7 +782,7 @@
             <div class="pitch-box">
                 <div class="pitch-head">
                     <span class="mono" style="font-size:11px;color:var(--muted);font-weight:600;">30-SECOND PITCH</span>
-                    <button class="btn btn-secondary mono" style="padding:5px 10px;font-size:11px;" id="copy-btn" onclick="copyPitch()">Copy</button>
+                    <button class="btn btn-secondary mono" style="padding:4px 10px;font-size:11px;" id="copy-btn" onclick="copyPitch()">Copy</button>
                 </div>
                 <blockquote id="pitch-quote" style="font-size:0.98rem;">
                     "Hi, I’m Bryan Lin, an Electrical Engineering undergraduate at Georgia Tech focusing on Circuit Technology and Signal &amp; Information Processing. I started out building Arduino-controlled hovercrafts and working on an autonomous obstacle-avoiding robot car, which drew me to how custom circuits, sensors, and embedded code work together. Today I’m on Georgia Tech’s HyTech Racing team—designing PCBs in Altium Designer and writing embedded C++ firmware—and I’m looking for hands-on hardware, embedded, or signal processing internships."
@@ -742,15 +793,15 @@
                 <div class="prose">
                     <h3>Why Electrical Engineering</h3>
                     <p>
-                        Pursuing the <em>Circuit Technology</em> and <em>Signal &amp; Information Processing</em> threads at <strong>Georgia Tech</strong>, I enjoy turning schematics and code into physical boards you can probe and test. Starting with Lego Technic builds and moving into 3D CAD and Arduino prototyping taught me how sensors, power stages, and microcontrollers interact.
+                        Pursuing the <em>Circuit Technology</em> and <em>Signal &amp; Information Processing</em> threads at Georgia Tech, I enjoy turning schematics and code into physical boards you can probe and test. Starting with Lego Technic builds and moving into 3D CAD and Arduino prototyping taught me how sensors, power stages, and microcontrollers interact.
                     </p>
                     <h3>Past Builds &amp; Team Work</h3>
                     <p>
-                        As a high school <strong>Science Olympiad</strong> officer, I built devices for Hovercraft and Electric Vehicle events, including an Arduino-controlled rear-fan hovercraft. I also worked on an <strong>autonomous vehicle research team</strong> building a self-driving robot car from scratch, interned at <strong>Sentier Analytics</strong>, and now work on low-voltage/isolation hardware with <strong>HyTech Racing</strong>.
+                        As a high school Science Olympiad officer, I built devices for Hovercraft and Electric Vehicle events, including an Arduino-controlled rear-fan hovercraft. I also worked on an autonomous vehicle research team building a self-driving robot car from scratch, interned at Sentier Analytics, and now work on low-voltage/isolation hardware with HyTech Racing.
                     </p>
                     <h3>Outside Engineering</h3>
                     <p>
-                        I’m an <strong>Eagle Scout</strong> (stone wall and community garden restoration project; Philmont trek), former high school <strong>varsity volleyball captain</strong>, and math/STEM tutor with <strong>Tutoring Plus</strong> and <strong>BranchOut!</strong>. Outside the lab I enjoy digital photography, backpacking, learning languages, and running a Fabric Minecraft server.
+                        I’m an Eagle Scout (stone wall and community garden restoration project; Philmont trek), former high school varsity volleyball captain, and math/STEM tutor with Tutoring Plus and BranchOut!. Outside the lab I enjoy digital photography, backpacking, learning languages, and running a Fabric Minecraft server.
                     </p>
                 </div>
 
@@ -841,7 +892,7 @@
                     <span class="eyebrow mono">Resume</span>
                     <h2>ECE Career Fair Resume</h2>
                 </div>
-                <div class="btn-row" style="margin-top:0;">
+                <div class="btn-row mono" style="margin-top:0;">
                     <a href="assets/Bryan_Lin_ECE_Resume.pdf" download="Bryan_Lin_ECE_Resume.pdf" class="btn btn-primary">Download PDF</a>
                     <a href="assets/Bryan_Lin_ECE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-secondary">Open PDF ↗</a>
                 </div>
@@ -862,7 +913,7 @@
                 <div class="resume-body">
                     <div>
                         <div class="resume-h4 mono">Education</div>
-                        <strong>Georgia Institute of Technology</strong> — B.S. in Electrical Engineering (Expected May 2029)
+                        <strong>Georgia Institute of Technology</strong> — B.S. in Electrical Engineering
                         <p style="font-size:0.9rem;color:var(--muted);margin-top:4px;">
                             <strong style="color:var(--text);">Threads:</strong> Circuit Technology &amp; Signal and Information Processing • <strong style="color:var(--text);">Coursework:</strong> ECE Discovery Studio, Digital System Design, Signal Processing, Circuit Analysis, Differential Equations, C/C++
                         </p>
