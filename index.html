@@ -593,18 +593,19 @@
         <div class="container">
             <span class="eyebrow mono">Featured Build</span>
             <h2>Discovery Project</h2>
-            <p class="lead">A compact USB-C powered hardware clock and SMD LED driver designed in Altium Designer.</p>
+            <p class="lead">Designing, routing, ordering, and hand-soldering a custom USB-C LM555 astable LED driver PCB in Altium Designer.</p>
 
             <div class="flagship-card">
                 <div class="flagship-head">
                     <div>
-                        <div class="proj-meta mono">Fall 2026 • Altium Designer &amp; SMD Bring-Up</div>
+                        <div class="proj-meta mono">Fall 2026 • HyTech Racing Onboarding &amp; ECE 1100 Discovery Project</div>
                         <h3>USB Type-C LM555 Astable Oscillator &amp; Six-Channel LED Driver PCB</h3>
                         <div class="tag-row mono">
                             <span class="tag">Altium Designer</span>
                             <span class="tag">LM555</span>
                             <span class="tag">USB Type-C</span>
                             <span class="tag">0603 SMD</span>
+                            <span class="tag">HyTech • ECE 1100</span>
                         </div>
                     </div>
                 </div>
@@ -612,29 +613,43 @@
                 <div class="flagship-body">
                     <div>
                         <div class="case-section">
-                            <h4>The Problem</h4>
+                            <h4>Discovery Project Idea</h4>
                             <p>
-                                Hardware systems—such as Formula SAE Electric sub-assemblies on <strong>HyTech Racing</strong> or bench test fixtures—often need a deterministic hardware clock and visual indicators independent of microcontroller code. Breadboard clocks with jumper wires suffer from stray capacitance, loose contacts, and vibration wear, while bench supplies reduce portability compared to a 5V <strong>USB Type-C</strong> input.
-                            </p>
-                            <p>
-                                Unstandardized CAD libraries with mismatched pins or unverified footprints also slow bring-up. I set out to design a clean <strong>USB-C powered LM555 astable PCB</strong> driving six SMD LEDs in <strong>Altium Designer</strong> using repeatable library and DRC standards.
+                                I originally started this project as part of electrical onboarding for <strong>HyTech Racing</strong>, and it ended up doubling as my <strong>ECE 1100</strong> Discovery Project. The idea was to build a self-contained, <strong>USB Type-C</strong> powered <strong>LM555</strong> astable oscillator board driving six 0603 yellow LEDs so I could practice real PCB design and assembly standards that apply directly to team hardware rather than just wiring up a basic breadboard circuit.
                             </p>
                         </div>
 
                         <div class="case-section">
-                            <h4>The Process</h4>
+                            <h4>Project Progress</h4>
                             <p>
-                                I built custom schematic symbols and footprints in <strong>Altium Designer</strong> using <strong>200 mil pin lengths</strong>, <strong>100 mil grid spacing</strong>, grouped power/ground pins, and active-low overbar notation (<code class="mono">R\E\S\E\T\</code>) on the LM555, storing part numbers and tolerances for BOM export.
+                                Throughout the semester, I worked through the build from schematic capture to physical assembly: creating custom symbols and footprints in <strong>Altium Designer</strong> (using 200 mil pin lengths, 100 mil grid spacing, grouped power/ground pins, and active-low <code class="mono">R\E\S\E\T\</code> notation), wiring the USB-C <code class="mono">5.1kΩ</code> CC pull-downs, LM555 RC timing network, <code class="mono">100nF</code> decoupling capacitor, and six <strong>Kingbright APT1608SYCK-J3-PRV</strong> 0603 LED branches.
                             </p>
                             <p>
-                                I wired a <strong>USB Type-C</strong> receptacle with <code class="mono">5.1kΩ</code> pull-downs on <code class="mono">CC1</code> and <code class="mono">CC2</code> for 5V VBUS, chose RC timing and decoupling values (<code class="mono">t_H = 0.693(R₁ + R₂)C</code>, <code class="mono">t_L = 0.693·R₂·C</code>, <code class="mono">100nF</code> bypass), and drove six <strong>Kingbright APT1608SYCK-J3-PRV</strong> yellow 0603 LEDs over a via-stitched ground plane.
+                                After completing the schematic, I imported it into the PCB layout editor, arranged the components, checked 3D spacing, routed traces with a ground plane pour, cleared Design Rule Checks (DRC), ordered the board, and hand-soldered the components for USB-C power testing—fulfilling both my HyTech onboarding and ECE 1100 project goals.
                             </p>
                         </div>
 
                         <div class="case-section">
-                            <h4>The Outcome</h4>
+                            <h4>Project Successes and Failures</h4>
                             <p>
-                                The layout passed Altium <strong>Design Rule Checks (DRC)</strong> with zero clearance, short, or routing errors, turning a breadboard circuit into a compact 0603 SMD board with uniform LED brightness over USB-C and establishing layout habits I carry into <strong>HyTech Racing</strong>.
+                                <strong>Successes:</strong> Completing a clean schematic-to-PCB transfer with zero DRC errors, getting uniform LED illumination over USB-C, and finishing a build that worked for both HyTech onboarding and ECE 1100.
+                            </p>
+                            <p>
+                                <strong>Roadblocks &amp; Mistakes:</strong> Keeping custom symbol pins and footprints aligned without wiring or land-pattern mismatches, getting the schematic details right (like USB-C CC pull-downs and RC timing values), and carefully soldering small 0603 SMD parts without bridging pads or overheating components.
+                            </p>
+                        </div>
+
+                        <div class="case-section">
+                            <h4>ECE Skills Gained</h4>
+                            <p>
+                                Doing this for HyTech onboarding and ECE 1100 gave me practical experience with <strong>Altium Designer</strong> schematic capture and component libraries, PCB layout and routing, DRC checks, ordering/BOM prep, and fine-pitch <strong>0603 SMD soldering</strong> and bench testing.
+                            </p>
+                        </div>
+
+                        <div class="case-section">
+                            <h4>Final Thoughts</h4>
+                            <p>
+                                Having this project pull double duty for <strong>HyTech Racing</strong> onboarding and <strong>ECE 1100</strong> made the workflow feel immediately relevant to real engineering work and reinforced my interest in the <strong>Circuit Technology</strong> thread. I’d like to keep building on these PCB and hardware skills as I take on more sub-team tasks with HyTech, join a Georgia Tech VIP team, and pursue hardware internships.
                             </p>
                         </div>
                     </div>
@@ -662,7 +677,7 @@
                                 <img id="img-schematic" src="assets/discovery_schematic.png" alt="Schematic" onerror="this.src='assets/schematic.png'">
                             </div>
                             <div class="zoom-hint">
-                                <span>Schematic adhering to 200 mil pin lengths, 100 mil spacing, and active-low notation.</span>
+                                <span>Schematic with USB-C CC pull-downs, LM555 timing network, decoupling cap, and LED branches.</span>
                                 <button type="button" class="zoom-btn mono" onclick="openLightbox('schematic')">Expand</button>
                             </div>
                         </div>
@@ -672,7 +687,7 @@
                                 <img id="img-photo" src="assets/3d.png" alt="3D Board Render" onerror="this.src='https://placehold.co/800x450/F2EFE9/555550?text=assets%2F3d.png'">
                             </div>
                             <div class="zoom-hint">
-                                <span>3D placement verification for the USB-C receptacle and 0603 LED array.</span>
+                                <span>3D placement check for the USB-C receptacle and six 0603 LEDs.</span>
                                 <button type="button" class="zoom-btn mono" onclick="openLightbox('photo')">Expand</button>
                             </div>
                         </div>
@@ -682,7 +697,7 @@
                                 <img id="img-video" src="assets/project.gif" alt="PCB demonstration GIF" onerror="this.src='https://placehold.co/800x450/F2EFE9/555550?text=assets%2Fproject.gif'">
                             </div>
                             <div class="zoom-hint">
-                                <span>Board powered over USB-C.</span>
+                                <span>Soldered board powered over USB-C.</span>
                                 <button type="button" class="zoom-btn mono" onclick="openLightbox('video')">Expand</button>
                             </div>
                         </div>
@@ -960,22 +975,22 @@
             pcb: {
                 imgId: "img-pcb",
                 title: "Altium Designer PCB Layout",
-                caption: "Custom PCB layout routed in Altium Designer with USB-C power input, LM555 astable timing, 0603 SMD passives, and six yellow LEDs."
+                caption: "PCB layout in Altium Designer with USB-C input, LM555 timing, 0603 passives, and six yellow LEDs."
             },
             schematic: {
                 imgId: "img-schematic",
                 title: "USB-C LM555 Schematic Capture",
-                caption: "Schematic built in Altium Designer using 200 mil pin lengths, 100 mil spacing, and active-low reset notation."
+                caption: "Schematic with USB-C CC pull-downs, LM555 timing network, decoupling cap, and LED branches."
             },
             photo: {
                 imgId: "img-photo",
                 title: "3D Board & Component Placement",
-                caption: "3D placement check for the USB Type-C receptacle and six 0603 LEDs."
+                caption: "3D placement check for the USB-C receptacle and six 0603 LEDs."
             },
             video: {
                 imgId: "img-video",
                 title: "USB-C Powered Demo GIF",
-                caption: "Board powered over USB-C."
+                caption: "Soldered board powered over USB-C."
             }
         };
 
@@ -1133,10 +1148,10 @@
 
             const canvas = document.getElementById("bg-canvas");
             const ctx = canvas.getContext("2d");
-            const pointer = { x: -9999, y: -9999, radius: 170 };
+            const pointer = { clientX: -9999, clientY: -9999, active: false, radius: 170 };
             const points = [];
             const edges = [];
-            const side = 58; // Equilateral triangle side length (forms hexagonal cells)
+            const side = 58;
             const rowHeight = side * Math.sqrt(3) / 2;
 
             function resize() {
@@ -1170,7 +1185,6 @@
                     grid.push(rowArr);
                 }
 
-                // Connect equilateral triangle lattice edges (6 edges per interior node = hexagonal symmetry)
                 for (let r = 0; r < rows; r++) {
                     for (let c = 0; c < cols; c++) {
                         const curr = grid[r][c];
@@ -1190,17 +1204,28 @@
             window.addEventListener("resize", resize);
             window.addEventListener("load", resize);
             window.addEventListener("mousemove", (e) => {
-                pointer.x = e.pageX;
-                pointer.y = e.pageY;
+                pointer.clientX = e.clientX;
+                pointer.clientY = e.clientY;
+                pointer.active = true;
+            }, { passive: true });
+            window.addEventListener("pointermove", (e) => {
+                pointer.clientX = e.clientX;
+                pointer.clientY = e.clientY;
+                pointer.active = true;
+            }, { passive: true });
+            document.addEventListener("mouseleave", (e) => {
+                if (!e.relatedTarget) pointer.active = false;
             });
-            window.addEventListener("mouseleave", () => {
-                pointer.x = -9999;
-                pointer.y = -9999;
+            window.addEventListener("blur", () => {
+                pointer.active = false;
             });
 
             function tick(now) {
                 const docHeight = canvas.height / Math.min(window.devicePixelRatio || 1, 2);
                 ctx.clearRect(0, 0, window.innerWidth, docHeight);
+
+                const cursorX = pointer.active ? pointer.clientX + window.scrollX : -9999;
+                const cursorY = pointer.active ? pointer.clientY + window.scrollY : -9999;
 
                 for (const p of points) {
                     const driftX = Math.cos(now * 0.0009 + p.baseY * 0.018) * 2.2;
@@ -1208,13 +1233,13 @@
                     const targetX = p.baseX + driftX;
                     const targetY = p.baseY + driftY;
 
-                    const dx = pointer.x - targetX;
-                    const dy = pointer.y - targetY;
+                    const dx = cursorX - targetX;
+                    const dy = cursorY - targetY;
                     const dist = Math.hypot(dx, dy);
 
                     let pullX = 0;
                     let pullY = 0;
-                    if (dist < pointer.radius && dist > 0) {
+                    if (pointer.active && dist < pointer.radius && dist > 0) {
                         const t = 1 - dist / pointer.radius;
                         p.proximity = t;
                         pullX = (dx / dist) * (t * 9);
@@ -1227,7 +1252,6 @@
                     p.y += (targetY + pullY - p.y) * 0.14;
                 }
 
-                // Draw triangular/hexagonal wireframe mesh
                 ctx.lineWidth = 1;
                 for (let i = 0; i < edges.length; i++) {
                     const [a, b] = edges[i];
@@ -1236,21 +1260,20 @@
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(b.x, b.y);
                     if (prox > 0) {
-                        const alpha = 0.07 + prox * 0.34;
-                        ctx.strokeStyle = `rgba(154, 114, 24, ${alpha.toFixed(3)})`;
+                        const alpha = 0.015 + Math.pow(prox, 1.4) * 0.22;
+                        ctx.strokeStyle = `rgba(17, 17, 17, ${alpha.toFixed(3)})`;
                     } else {
-                        ctx.strokeStyle = "rgba(17, 17, 17, 0.055)";
+                        ctx.strokeStyle = "rgba(17, 17, 17, 0.015)";
                     }
                     ctx.stroke();
                 }
 
-                // Draw vertices
                 for (const p of points) {
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.proximity > 0 ? 1.3 + p.proximity * 1.1 : 1.1, 0, Math.PI * 2);
+                    ctx.arc(p.x, p.y, p.proximity > 0 ? 1.1 + p.proximity * 0.8 : 1.0, 0, Math.PI * 2);
                     ctx.fillStyle = p.proximity > 0
-                        ? `rgba(154, 114, 24, ${(0.35 + p.proximity * 0.65).toFixed(3)})`
-                        : "rgba(17, 17, 17, 0.12)";
+                        ? `rgba(17, 17, 17, ${(0.08 + p.proximity * 0.45).toFixed(3)})`
+                        : "rgba(17, 17, 17, 0.05)";
                     ctx.fill();
                 }
 
