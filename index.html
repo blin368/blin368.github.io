@@ -1,1324 +1,1238 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- =====================================================================
-         EDIT HERE: Page Title (Shown in browser tab)
-         ===================================================================== -->
-    <title>Bryan Lin | Electrical Engineering ePortfolio — Georgia Tech</title>
-
-    <!-- Tailwind CSS CDN for responsive layout and utility styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Roboto & Roboto Mono -->
+    <title>Bryan Lin | EE @ Georgia Tech</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Configure strict 4-Tone Blue Palette in Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Roboto', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['"Roboto Mono"', 'monospace'],
-                    },
-                    colors: {
-                        /* STRICT 4-TONE BLUE PALETTE */
-                        gtNavy: '#0A192F',    /* Tone 1: Deep Navy Blue (Headers, Hero, Dark Cards) */
-                        gtRoyal: '#1E3A8A',   /* Tone 2: Medium Royal Blue (Primary Buttons, Accents, Badges) */
-                        gtSky: '#3B82F6',     /* Tone 3: Steel/Sky Blue (Highlights, Borders, Active States) */
-                        gtIce: '#EFF6FF',     /* Tone 4: Ice Blue Tint (Light Section Backgrounds & Subtle Fills) */
-                    }
-                }
-            }
-        }
-    </script>
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        /* Custom PCB Blueprint Grid Background Pattern using our 4 blue tones */
-        .bg-pcb-grid {
-            background-color: #0A192F;
-            background-image: 
-                radial-gradient(rgba(59, 130, 246, 0.22) 1px, transparent 1px),
-                linear-gradient(to right, rgba(30, 58, 138, 0.25) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(30, 58, 138, 0.25) 1px, transparent 1px);
-            background-size: 24px 24px, 96px 96px, 96px 96px;
+        :root {
+            --bg: #FAF8F4;
+            --surface: #FFFFFF;
+            --surface-alt: #F2EFE9;
+            --text: #111111;
+            --muted: #555550;
+            --border: #E2DDD3;
+            --accent: #9A7218;
         }
 
-        /* Subtle light blueprint grid for light sections */
-        .bg-ice-grid {
-            background-color: #EFF6FF;
-            background-image: linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
-            background-size: 40px 40px;
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            position: relative;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        code, .mono { font-family: 'JetBrains Mono', monospace; }
+        a { color: inherit; text-decoration: none; }
+
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 0;
+            pointer-events: none;
         }
 
-        /* Print styles if someone prints the webpage directly */
-        @media print {
-            .no-print { display: none !important; }
+        header, section, footer { position: relative; z-index: 1; }
+        .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+        /* Nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(250, 248, 244, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+        .nav-links a:hover { color: var(--text); }
+        .menu-btn {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            padding: 12px 24px 18px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            gap: 10px;
+            font-size: 14px;
+        }
+        .mobile-nav.open { display: flex; }
+
+        /* Sections */
+        section { padding: 84px 0; border-bottom: 1px solid var(--border); }
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 18px;
+        }
+        .meta-strip span::before { content: "• "; color: var(--accent); }
+        .meta-strip span:first-child::before { content: ""; }
+
+        h1 {
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            font-weight: 800;
+        }
+        h2 {
+            font-size: clamp(1.65rem, 3vw, 2.2rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+        }
+        h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+        .lead { color: var(--muted); font-size: 1.05rem; margin-top: 12px; max-width: 640px; }
+
+        .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--text);
+            transition: all 0.15s ease;
+        }
+        .btn-primary { background: var(--text); color: var(--bg); }
+        .btn-primary:hover { opacity: 0.88; }
+        .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+        .btn-secondary:hover { border-color: var(--text); }
+
+        /* Hero */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+        }
+        .portrait-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+        }
+        .portrait-wrap {
+            aspect-ratio: 4 / 3;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+        }
+        .portrait-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .portrait-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Flagship Discovery Card */
+        .flagship-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 28px;
+            margin-bottom: 56px;
+        }
+        .flagship-head {
+            padding: 24px 28px;
+            background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .flagship-body {
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1.3fr 0.95fr;
+            gap: 32px;
+            align-items: start;
+        }
+        .case-section + .case-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .case-section h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+        .case-section p { font-size: 0.95rem; color: var(--text); }
+        .case-section p + p { margin-top: 10px; }
+
+        .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .tag {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 5px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        /* Media Tabs */
+        .media-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .tab-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .tab-btn {
+            padding: 7px 6px;
+            border-radius: 7px;
+            font-size: 11px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            cursor: pointer;
+            text-align: center;
+        }
+        .tab-btn.active {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+            font-weight: 500;
+        }
+        .media-frame {
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            margin-bottom: 10px;
+            cursor: zoom-in;
+            position: relative;
+        }
+        .media-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.2s ease;
+        }
+        .media-frame:hover img { transform: scale(1.02); }
+        .zoom-hint {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .zoom-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 11px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .hidden { display: none !important; }
+
+        /* Projects List / Grid */
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-btn {
+            padding: 6px 12px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .proj-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .proj-img {
+            aspect-ratio: 16 / 9;
+            background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .proj-content { padding: 18px 20px; }
+        .proj-meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+        .proj-content p { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
+        .proj-action { padding: 0 20px 18px; }
+        .proj-btn {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .proj-btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+        /* About & Roadmap */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .prose p + p { margin-top: 12px; }
+        .prose h3 { margin-top: 22px; margin-bottom: 6px; font-size: 1.05rem; }
+        .prose h3:first-child { margin-top: 0; }
+        .pitch-box {
+            margin-top: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+        .pitch-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        .side-stack { display: grid; gap: 12px; }
+        .info-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .road-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .road-card.current { border: 2px solid var(--text); }
+        .road-card ul { list-style: none; margin-top: 10px; display: grid; gap: 7px; font-size: 0.88rem; color: var(--muted); }
+        .road-foot { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+
+        /* Resume */
+        .resume-paper {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 24px;
+            overflow: hidden;
+        }
+        .resume-top {
+            padding: 26px 32px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .resume-body { padding: 26px 32px; display: grid; gap: 24px; }
+        .resume-h4 {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-bottom: 1px solid var(--text);
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+        }
+        .resume-body ul { padding-left: 18px; margin-top: 6px; display: grid; gap: 5px; font-size: 0.92rem; }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(17, 17, 17, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            max-width: 660px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+        .lightbox-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            max-width: 980px;
+            width: 100%;
+            max-height: 92vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .lightbox-stage {
+            background: var(--surface-alt);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            max-height: 76vh;
+        }
+        .lightbox-stage img {
+            max-width: 100%;
+            max-height: 70vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+        .lightbox-foot {
+            padding: 14px 22px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--muted);
+            flex-wrap: wrap;
+        }
+        .modal-head {
+            background: var(--surface);
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .modal-close {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        .modal-body { padding: 22px; display: grid; gap: 14px; }
+        .modal-img { width: 100%; height: 210px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+        .modal-step {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 0.92rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface-alt);
+            padding: 40px 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-contact { display: flex; flex-wrap: wrap; gap: 18px; }
+        .footer-contact a:hover { color: var(--text); text-decoration: underline; }
+
+        @media (max-width: 860px) {
+            .hero-grid, .flagship-body, .two-col { grid-template-columns: 1fr; }
+            .roadmap-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 680px) {
+            .nav-links { display: none; }
+            .menu-btn { display: inline-block; }
+            .roadmap-grid, .projects-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
-<body class="bg-white text-gtNavy font-sans antialiased selection:bg-gtSky selection:text-white">
+<body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-    <!-- =====================================================================
-         HOW TO EDIT THIS TEMPLATE (QUICK GUIDE):
-         1. Search for "EDIT HERE" (Ctrl+F or Cmd+F) to quickly jump to text,
-            links, and image paths you can customize.
-         2. Create a folder named "assets" in the same directory as this index.html
-            file to store your PDF resume, photos, and project videos.
-         3. To add new projects over your years at Georgia Tech, scroll down to the
-            <script> section at the bottom and add a new object to `ADDITIONAL_PROJECTS`.
-         ===================================================================== -->
-
-    <!-- =====================================================================
-         STICKY TOP NAVIGATION BAR (Links to all 5 Required Components)
-         ===================================================================== -->
-    <header class="sticky top-0 z-50 bg-gtNavy/95 backdrop-blur-md border-b border-gtRoyal text-white no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Brand / Name -->
-            <a href="#welcome" class="flex items-center space-x-3 group">
-                <div class="w-9 h-9 rounded-lg bg-gtRoyal border border-gtSky flex items-center justify-center font-mono font-bold text-sm text-white group-hover:bg-gtSky transition-colors">
-                    BL
-                </div>
-                <div>
-                    <!-- EDIT HERE: Your Name & Subtitle in Navbar -->
-                    <span class="font-bold tracking-tight text-white block leading-none">Bryan Lin</span>
-                    <span class="font-mono text-[11px] text-gtSky block mt-0.5">GT Electrical Engineering</span>
-                </div>
-            </a>
-
-            <!-- Desktop Navigation Links (5 Required Components) -->
-            <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
-                <a href="#welcome" class="px-3 py-2 rounded-lg hover:bg-gtRoyal/60 hover:text-gtIce transition-colors">1. Welcome</a>
-                <a href="#about" class="px-3 py-2 rounded-lg hover:bg-gtRoyal/60 hover:text-gtIce transition-colors">2. Biography</a>
-                <a href="#resume" class="px-3 py-2 rounded-lg hover:bg-gtRoyal/60 hover:text-gtIce transition-colors">3. Resume</a>
-                <a href="#career-goals" class="px-3 py-2 rounded-lg hover:bg-gtRoyal/60 hover:text-gtIce transition-colors">4. Career Goals</a>
-                <a href="#projects" class="px-3 py-2 rounded-lg hover:bg-gtRoyal/60 hover:text-gtIce transition-colors">5. Technical Projects</a>
+    <header>
+        <div class="container nav-inner">
+            <a href="#welcome" class="brand">Bryan Lin</a>
+            <nav class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#resume">Resume</a>
             </nav>
-
-            <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-gtRoyal text-gtIce hover:bg-gtRoyal focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
+            <button class="menu-btn mono" id="mobile-toggle">Menu</button>
         </div>
-
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-gtNavy border-b border-gtRoyal px-4 pt-2 pb-4 space-y-1">
-            <a href="#welcome" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gtIce hover:bg-gtRoyal">1. Welcome & Summary</a>
-            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gtIce hover:bg-gtRoyal">2. Biography (About Me)</a>
-            <a href="#resume" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gtIce hover:bg-gtRoyal">3. ECE Resume</a>
-            <a href="#career-goals" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gtIce hover:bg-gtRoyal">4. Career Goals & Roadmap</a>
-            <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gtIce hover:bg-gtRoyal">5. Discovery & Technical Projects</a>
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="#projects" class="m-link">Projects</a>
+            <a href="#about" class="m-link">About</a>
+            <a href="#roadmap" class="m-link">Roadmap</a>
+            <a href="#resume" class="m-link">Resume</a>
         </div>
     </header>
 
-    <!-- =====================================================================
-         COMPONENT 1: WELCOME / SUMMARY STATEMENT (HERO SECTION)
-         Requirement: Short paragraph + 3-4 bullets introducing focus areas
-         ===================================================================== -->
-    <section id="welcome" class="bg-pcb-grid text-white py-16 sm:py-24 border-b-4 border-gtSky relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                
-                <!-- Left Column: Welcome Statement & 4 Core Bullets -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-gtRoyal/80 border border-gtSky text-gtIce text-xs font-mono">
-                        <span class="w-2 h-2 rounded-full bg-gtSky animate-pulse"></span>
-                        <!-- EDIT HERE: Status Badge -->
-                        <span>01 // WELCOME & EXECUTIVE SUMMARY</span>
-                    </div>
-
-                    <!-- EDIT HERE: Main Headline -->
-                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                        Bryan Lin Electrical Engineering ePortfolio
-                    </h1>
-
-                    <!-- EDIT HERE: Short Welcome Paragraph (3-4 sentences) -->
-                    <p class="text-base sm:text-lg text-gtIce/90 leading-relaxed">
-                        Welcome to my Electrical Engineering ePortfolio! I am <strong class="text-white font-semibold">Bryan Lin</strong>, an undergraduate Electrical Engineering student at the <strong class="text-white font-semibold">Georgia Institute of Technology</strong> passionate about bridging custom circuit design with real-time embedded firmware and signal processing. Whether routing multi-layer PCBs in Altium Designer for Georgia Tech's HyTech Racing or filtering environmental and autonomous sensor data in C++, I thrive on turning complex schematics and noisy real-world signals into resilient, testable physical systems.
-                    </p>
-
-                    <!-- EDIT HERE: 4 Core Highlight Bullets -->
-                    <div class="bg-gtNavy/90 border border-gtRoyal rounded-xl p-5 space-y-3 shadow-lg">
-                        <h2 class="text-xs font-mono uppercase tracking-wider text-gtSky font-semibold">
-                            Core Engineering Focus Areas
-                        </h2>
-                        <ul class="space-y-2.5 text-sm sm:text-base text-gtIce">
-                            <li class="flex items-start space-x-3">
-                                <span class="mt-1 w-5 h-5 rounded bg-gtRoyal border border-gtSky flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold text-white">01</span>
-                                <span><strong class="text-white">B.S. in Electrical Engineering @ Georgia Tech:</strong> Pursuing specialized threads in <em>Circuit Technology</em> and <em>Signal & Information Processing</em> (Expected Graduation: May 2029).</span>
-                            </li>
-                            <li class="flex items-start space-x-3">
-                                <span class="mt-1 w-5 h-5 rounded bg-gtRoyal border border-gtSky flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold text-white">02</span>
-                                <span><strong class="text-white">Custom PCB Design & Hardware Bring-Up:</strong> Experienced in end-to-end schematic capture, multi-layer PCB layout, DRC verification, and surface-mount soldering using <em>Altium Designer</em>.</span>
-                            </li>
-                            <li class="flex items-start space-x-3">
-                                <span class="mt-1 w-5 h-5 rounded bg-gtRoyal border border-gtSky flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold text-white">03</span>
-                                <span><strong class="text-white">Embedded Systems & Signal Processing:</strong> Proficient in writing low-level <em>Embedded C/C++</em> (PlatformIO/Arduino) and <em>Python/MATLAB</em> for I2C/SPI sensor telemetry, filtering, and real-time control.</span>
-                            </li>
-                            <li class="flex items-start space-x-3">
-                                <span class="mt-1 w-5 h-5 rounded bg-gtRoyal border border-gtSky flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold text-white">04</span>
-                                <span><strong class="text-white">Collaborative Engineering Leadership:</strong> Eagle Scout and active hardware member on <em>HyTech Racing</em>, applying disciplined systems thinking from CAD enclosure design to benchtop oscilloscope validation.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Quick Jump Buttons -->
-                    <div class="flex flex-wrap gap-3 pt-2">
-                        <a href="#projects" class="px-5 py-3 rounded-xl bg-gtSky hover:bg-gtRoyal text-white font-semibold text-sm transition-all shadow-md flex items-center space-x-2 border border-gtIce/20">
-                            <span>Explore Discovery & Technical Projects</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                        </a>
-                        <a href="#resume" class="px-5 py-3 rounded-xl bg-gtNavy hover:bg-gtRoyal text-gtIce font-semibold text-sm border border-gtSky transition-all">
-                            View / Download ECE Resume
-                        </a>
-                    </div>
+    <section id="welcome">
+        <div class="container hero-grid">
+            <div>
+                <div class="meta-strip mono">
+                    <span>Electrical Engineering</span>
+                    <span>Georgia Tech</span>
+                    <span>Atlanta, GA</span>
                 </div>
-
-                <!-- Right Column: Profile Card & Quick Specs -->
-                <div class="lg:col-span-5">
-                    <div class="bg-gtNavy border-2 border-gtSky rounded-2xl p-6 shadow-2xl relative">
-                        <div class="flex items-center justify-between border-b border-gtRoyal pb-4 mb-5">
-                            <div>
-                                <span class="font-mono text-xs text-gtSky block">ENGINEER PROFILE SPEC</span>
-                                <h2 class="text-xl font-bold text-white">Bryan Lin</h2>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-gtRoyal text-gtIce font-mono text-xs border border-gtSky">
-                                ECE @ GT
-                            </span>
-                        </div>
-
-                        <!-- EDIT HERE: Save your headshot locally as "assets/photo.jpeg" -->
-                        <div class="relative rounded-xl overflow-hidden border border-gtRoyal bg-gtRoyal/40 aspect-[4/3] mb-5 group">
-                            <img 
-                                src="assets/photo.jpeg" 
-                                alt="Bryan Lin Portrait"
-                                onerror="this.src='https://placehold.co/800x600/0A192F/60A5FA?text=Add+Photo+in+assets/photo.jpeg'"
-                                class="w-full h-full object-cover"
-                            >
-                            <div class="absolute bottom-2 right-2 bg-gtNavy/90 border border-gtSky px-2.5 py-1 rounded text-[11px] font-mono text-gtIce">
-                                <!-- EDIT HERE: Photo Caption -->
-                                Atlanta, GA • HyTech Racing Lab
-                            </div>
-                        </div>
-
-                        <!-- Quick Contact & Links Grid -->
-                        <div class="grid grid-cols-2 gap-3 text-xs font-mono mb-5">
-                            <div class="bg-gtRoyal/40 border border-gtRoyal p-3 rounded-lg">
-                                <span class="text-gtSky block">DEGREE TRACK</span>
-                                <span class="text-white font-semibold">B.S. Electrical Eng.</span>
-                            </div>
-                            <div class="bg-gtRoyal/40 border border-gtRoyal p-3 rounded-lg">
-                                <span class="text-gtSky block">THREADS</span>
-                                <span class="text-white font-semibold">Circuits & Signal Proc.</span>
-                            </div>
-                            <div class="bg-gtRoyal/40 border border-gtRoyal p-3 rounded-lg">
-                                <span class="text-gtSky block">PRIMARY EDA</span>
-                                <span class="text-white font-semibold">Altium Designer</span>
-                            </div>
-                            <div class="bg-gtRoyal/40 border border-gtRoyal p-3 rounded-lg">
-                                <span class="text-gtSky block">FIRMWARE</span>
-                                <span class="text-white font-semibold">Embedded C / C++</span>
-                            </div>
-                        </div>
-
-                        <!-- Contact & Social Links -->
-                        <div class="flex items-center justify-between pt-3 border-t border-gtRoyal text-xs font-mono">
-                            <a href="mailto:blin@gatech.edu" class="text-gtIce hover:text-gtSky underline">blin@gatech.edu</a>
-                            <div class="flex space-x-4">
-                                <a href="https://www.linkedin.com/in/bryanylin/" target="_blank" rel="noopener" class="text-gtIce hover:text-gtSky">LinkedIn ↗</a>
-                                <a href="https://github.com/blin368" target="_blank" rel="noopener" class="text-gtIce hover:text-gtSky">GitHub ↗</a>
-                            </div>
-                        </div>
-                    </div>
+                <h1>Bryan Lin</h1>
+                <p class="lead">
+                    I integrate custom circuit boards, embedded firmware, and signal processing to build testable physical hardware. Currently an ECE student at <strong>Georgia Tech</strong> and electrical team member on <strong>HyTech Racing</strong>.
+                </p>
+                <div class="btn-row">
+                    <a href="#projects" class="btn btn-primary">View Projects →</a>
+                    <a href="#resume" class="btn btn-secondary">Resume</a>
                 </div>
+            </div>
 
+            <div class="portrait-card">
+                <div class="portrait-wrap">
+                    <img src="assets/photo.jpeg" alt="Bryan Lin Portrait" onerror="this.src='https://placehold.co/800x600/F2EFE9/555550?text=assets%2Fphoto.jpeg'">
+                </div>
+                <div class="portrait-foot mono">
+                    <span>Circuits &amp; DSP Threads</span>
+                    <span>Altium • C/C++</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- =====================================================================
-         COMPONENT 2: BIOGRAPHY / "ABOUT ME"
-         Requirement: Compelling narrative introducing who you are, why you like
-         Electrical Engineering, past projects/activities, and hobbies.
-         ===================================================================== -->
-    <section id="about" class="py-16 sm:py-24 bg-white border-b border-gtIce">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Section Header -->
-            <div class="max-w-3xl mb-12">
-                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-gtRoyal bg-gtIce px-3 py-1 rounded-md border border-gtSky/40">
-                    COMPONENT 02 // BIOGRAPHY & ABOUT ME
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gtNavy mt-3">
-                    About Me
-                </h2>
-                <p class="text-gtNavy/75 mt-2 text-base">
-                    An introduction to my background, why I love electrical engineering, and what I enjoy doing outside the lab.
-                </p>
+    <section id="projects">
+        <div class="container">
+            <span class="eyebrow mono">Featured Build</span>
+            <h2>Discovery Project</h2>
+            <p class="lead">A compact USB-C powered hardware clock and SMD LED driver designed in Altium Designer.</p>
+
+            <div class="flagship-card">
+                <div class="flagship-head">
+                    <div>
+                        <div class="proj-meta mono">Fall 2026 • Altium Designer &amp; SMD Bring-Up</div>
+                        <h3>USB Type-C LM555 Astable Oscillator &amp; Six-Channel LED Driver PCB</h3>
+                        <div class="tag-row mono">
+                            <span class="tag">Altium Designer</span>
+                            <span class="tag">LM555</span>
+                            <span class="tag">USB Type-C</span>
+                            <span class="tag">0603 SMD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flagship-body">
+                    <div>
+                        <div class="case-section">
+                            <h4>The Problem</h4>
+                            <p>
+                                Hardware systems—such as Formula SAE Electric sub-assemblies on <strong>HyTech Racing</strong> or bench test fixtures—often need a deterministic hardware clock and visual indicators independent of microcontroller code. Breadboard clocks with jumper wires suffer from stray capacitance, loose contacts, and vibration wear, while bench supplies reduce portability compared to a 5V <strong>USB Type-C</strong> input.
+                            </p>
+                            <p>
+                                Unstandardized CAD libraries with mismatched pins or unverified footprints also slow bring-up. I set out to design a clean <strong>USB-C powered LM555 astable PCB</strong> driving six SMD LEDs in <strong>Altium Designer</strong> using repeatable library and DRC standards.
+                            </p>
+                        </div>
+
+                        <div class="case-section">
+                            <h4>The Process</h4>
+                            <p>
+                                I built custom schematic symbols and footprints in <strong>Altium Designer</strong> using <strong>200 mil pin lengths</strong>, <strong>100 mil grid spacing</strong>, grouped power/ground pins, and active-low overbar notation (<code class="mono">R\E\S\E\T\</code>) on the LM555, storing part numbers and tolerances for BOM export.
+                            </p>
+                            <p>
+                                I wired a <strong>USB Type-C</strong> receptacle with <code class="mono">5.1kΩ</code> pull-downs on <code class="mono">CC1</code> and <code class="mono">CC2</code> for 5V VBUS, chose RC timing and decoupling values (<code class="mono">t_H = 0.693(R₁ + R₂)C</code>, <code class="mono">t_L = 0.693·R₂·C</code>, <code class="mono">100nF</code> bypass), and drove six <strong>Kingbright APT1608SYCK-J3-PRV</strong> yellow 0603 LEDs over a via-stitched ground plane.
+                            </p>
+                        </div>
+
+                        <div class="case-section">
+                            <h4>The Outcome</h4>
+                            <p>
+                                The layout passed Altium <strong>Design Rule Checks (DRC)</strong> with zero clearance, short, or routing errors, turning a breadboard circuit into a compact 0603 SMD board with uniform LED brightness over USB-C and establishing layout habits I carry into <strong>HyTech Racing</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="media-box">
+                        <div class="tab-bar mono">
+                            <button class="tab-btn active" id="tab-pcb" onclick="switchMedia('pcb')">PCB</button>
+                            <button class="tab-btn" id="tab-schematic" onclick="switchMedia('schematic')">Schematic</button>
+                            <button class="tab-btn" id="tab-photo" onclick="switchMedia('photo')">3D</button>
+                            <button class="tab-btn" id="tab-video" onclick="switchMedia('video')">GIF Demo</button>
+                        </div>
+
+                        <div id="panel-pcb" class="media-view">
+                            <div class="media-frame" onclick="openLightbox('pcb')" title="Click to view larger">
+                                <img id="img-pcb" src="assets/pcb.png" alt="Altium PCB Layout" onerror="this.src='https://placehold.co/800x450/F2EFE9/555550?text=assets%2Fpcb.png'">
+                            </div>
+                            <div class="zoom-hint">
+                                <span>PCB layout in Altium Designer with USB-C input, LM555 timing, 0603 passives, and six yellow LEDs.</span>
+                                <button type="button" class="zoom-btn mono" onclick="openLightbox('pcb')">Expand</button>
+                            </div>
+                        </div>
+
+                        <div id="panel-schematic" class="media-view hidden">
+                            <div class="media-frame" onclick="openLightbox('schematic')" title="Click to view larger">
+                                <img id="img-schematic" src="assets/discovery_schematic.png" alt="Schematic" onerror="this.src='assets/schematic.png'">
+                            </div>
+                            <div class="zoom-hint">
+                                <span>Schematic adhering to 200 mil pin lengths, 100 mil spacing, and active-low notation.</span>
+                                <button type="button" class="zoom-btn mono" onclick="openLightbox('schematic')">Expand</button>
+                            </div>
+                        </div>
+
+                        <div id="panel-photo" class="media-view hidden">
+                            <div class="media-frame" onclick="openLightbox('photo')" title="Click to view larger">
+                                <img id="img-photo" src="assets/3d.png" alt="3D Board Render" onerror="this.src='https://placehold.co/800x450/F2EFE9/555550?text=assets%2F3d.png'">
+                            </div>
+                            <div class="zoom-hint">
+                                <span>3D placement verification for the USB-C receptacle and 0603 LED array.</span>
+                                <button type="button" class="zoom-btn mono" onclick="openLightbox('photo')">Expand</button>
+                            </div>
+                        </div>
+
+                        <div id="panel-video" class="media-view hidden">
+                            <div class="media-frame" onclick="openLightbox('video')" title="Click to view larger">
+                                <img id="img-video" src="assets/project.gif" alt="PCB demonstration GIF" onerror="this.src='https://placehold.co/800x450/F2EFE9/555550?text=assets%2Fdiscovery_demo.gif'">
+                            </div>
+                            <div class="zoom-hint">
+                                <span>Board powered over USB-C.</span>
+                                <button type="button" class="zoom-btn mono" onclick="openLightbox('video')">Expand</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Interactive Elevator Pitch Banner -->
-            <div class="bg-gtNavy text-white rounded-2xl p-6 sm:p-8 border-l-8 border-gtSky shadow-lg mb-12">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
-                    <div class="flex items-center space-x-2">
-                        <span class="px-2.5 py-1 rounded bg-gtRoyal text-gtSky font-mono text-xs font-semibold">30-SECOND ELEVATOR PITCH</span>
-                        <span class="text-xs text-gtIce/80 font-mono">ECE Career Fair Ready</span>
-                    </div>
-                    <button onclick="copyPitch()" id="copy-pitch-btn" class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-gtRoyal hover:bg-gtSky text-xs font-mono text-white border border-gtSky transition-colors">
-                        Copy Elevator Pitch
-                    </button>
+            <div class="section-top">
+                <div>
+                    <span class="eyebrow mono">Archive</span>
+                    <h3>Selected Projects</h3>
                 </div>
-                <!-- EDIT HERE: Your 30-Second Elevator Pitch -->
-                <blockquote id="elevator-pitch-text" class="text-base sm:text-lg text-gtIce leading-relaxed italic">
-                    "Hi, I’m Bryan Lin, an Electrical Engineering undergraduate at Georgia Tech focusing on Circuit Technology and Signal & Information Processing. I got my start building Arduino-controlled hovercrafts and working on an autonomous obstacle-avoiding robot car, which sparked my interest in how custom circuits, sensors, and embedded software come together in real hardware. Today, I’m on Georgia Tech’s HyTech Racing electric vehicle team—designing PCBs in Altium Designer and writing embedded C++ sensor firmware—and I’m looking to bring that hands-on prototyping and debugging experience to an electrical hardware, embedded systems, or signal processing internship."
+                <div class="filters mono">
+                    <button class="filter-btn active" data-cat="All" onclick="setFilter('All')">All</button>
+                    <button class="filter-btn" data-cat="PCB Design" onclick="setFilter('PCB Design')">PCB Design</button>
+                    <button class="filter-btn" data-cat="Embedded C++" onclick="setFilter('Embedded C++')">Embedded C++</button>
+                    <button class="filter-btn" data-cat="Hardware Prototyping" onclick="setFilter('Hardware Prototyping')">Prototyping</button>
+                </div>
+            </div>
+
+            <div class="projects-grid" id="projects-grid"></div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <span class="eyebrow mono">About</span>
+            <h2>Background &amp; Interests</h2>
+
+            <div class="pitch-box">
+                <div class="pitch-head">
+                    <span class="mono" style="font-size:11px;color:var(--muted);font-weight:600;">30-SECOND PITCH</span>
+                    <button class="btn btn-secondary mono" style="padding:5px 10px;font-size:11px;" id="copy-btn" onclick="copyPitch()">Copy</button>
+                </div>
+                <blockquote id="pitch-quote" style="font-size:0.98rem;">
+                    "Hi, I’m Bryan Lin, an Electrical Engineering undergraduate at Georgia Tech focusing on Circuit Technology and Signal &amp; Information Processing. I started out building Arduino-controlled hovercrafts and working on an autonomous obstacle-avoiding robot car, which drew me to how custom circuits, sensors, and embedded code work together. Today I’m on Georgia Tech’s HyTech Racing team—designing PCBs in Altium Designer and writing embedded C++ firmware—and I’m looking for hands-on hardware, embedded, or signal processing internships."
                 </blockquote>
             </div>
 
-            <!-- Main Biography Content + Quick Interests & Lab Snapshot -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                <!-- Left 7 Columns: Clean, Direct About Me Narrative -->
-                <div class="lg:col-span-7 space-y-5 text-gtNavy/90 leading-relaxed text-base">
-                    <h3 class="text-xl font-bold text-gtNavy flex items-center space-x-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-gtSky"></span>
-                        <span>Why I Love Electrical Engineering</span>
-                    </h3>
+            <div class="two-col" style="margin-top:32px;">
+                <div class="prose">
+                    <h3>Why Electrical Engineering</h3>
                     <p>
-                        I’m Bryan Lin, an Electrical Engineering student at <strong>Georgia Tech</strong> pursuing the <em>Circuit Technology</em> and <em>Signal & Information Processing</em> threads. What drew me to electrical engineering is the ability to turn abstract concepts and code into physical hardware you can actually hold, test, and see in action. Starting with Lego Technic builds as a kid and moving into 3D CAD modeling and Arduino prototyping, I’ve always enjoyed figuring out how individual components—sensors, power stages, and microcontrollers—communicate and work together as a complete system.
+                        Pursuing the <em>Circuit Technology</em> and <em>Signal &amp; Information Processing</em> threads at <strong>Georgia Tech</strong>, I enjoy turning schematics and code into physical boards you can probe and test. Starting with Lego Technic builds and moving into 3D CAD and Arduino prototyping taught me how sensors, power stages, and microcontrollers interact.
                     </p>
+                    <h3>Past Builds &amp; Team Work</h3>
                     <p>
-                        Whether I’m designing a custom schematic and multi-layer PCB in <strong>Altium Designer</strong>, soldering 0603 surface-mount components, or writing <strong>Embedded C/C++</strong> drivers in PlatformIO to read sensor data over I2C and SPI, I love the hands-on process of bringing a board up from scratch and debugging it on the bench.
+                        As a high school <strong>Science Olympiad</strong> officer, I built devices for Hovercraft and Electric Vehicle events, including an Arduino-controlled rear-fan hovercraft. I also worked on an <strong>autonomous vehicle research team</strong> building a self-driving robot car from scratch, interned at <strong>Sentier Analytics</strong>, and now work on low-voltage/isolation hardware with <strong>HyTech Racing</strong>.
                     </p>
-
-                    <h3 class="text-xl font-bold text-gtNavy flex items-center space-x-2 pt-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-gtSky"></span>
-                        <span>What I’ve Built & Worked On</span>
-                    </h3>
+                    <h3>Outside Engineering</h3>
                     <p>
-                        Before coming to Georgia Tech, I spent a lot of my time building and iterating on hands-on projects. As an officer on my high school’s <strong>Science Olympiad</strong> team, I designed and tested devices for the Hovercraft and Electric Vehicle events, including an Arduino-controlled rear-fan hovercraft. I also worked on an <strong>autonomous vehicle research team</strong> where we built a self-driving robot car from the ground up to detect and avoid obstacles in real time, and I completed an internship at <strong>Sentier Analytics</strong>. Now at Georgia Tech, I’m an electrical sub-team member on <strong>HyTech Racing</strong>, where I help design low-voltage and isolation hardware for our Formula SAE Electric racecar.
-                    </p>
-
-                    <h3 class="text-xl font-bold text-gtNavy flex items-center space-x-2 pt-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-gtSky"></span>
-                        <span>Outside the Lab: Hobbies & Interests</span>
-                    </h3>
-                    <p>
-                        Outside of engineering, I’m an <strong>Eagle Scout</strong> (having planned and built a stone wall and restored a community garden for my Eagle project, and trekked through Philmont Scout Ranch) and a former high school <strong>varsity volleyball captain</strong>. I also enjoy tutoring and mentoring students in math through programs like <strong>Tutoring Plus</strong> and <strong>BranchOut!</strong>.
+                        I’m an <strong>Eagle Scout</strong> (stone wall and community garden restoration project; Philmont trek), former high school <strong>varsity volleyball captain</strong>, and math/STEM tutor with <strong>Tutoring Plus</strong> and <strong>BranchOut!</strong>. Outside the lab I enjoy digital photography, backpacking, learning languages, and running a Fabric Minecraft server.
                     </p>
                 </div>
 
-                <!-- Right 5 Columns: Quick Snapshot & Hobbies Card + Lab Photo -->
-                <div class="lg:col-span-5 space-y-6">
-                    <!-- Quick Facts & Hobbies Card -->
-                    <div class="bg-gtIce border border-gtSky/40 rounded-2xl p-6 space-y-4">
-                        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-gtRoyal">
-                            Quick Snapshot & Interests
-                        </h3>
-
-                        <div class="bg-white p-4 rounded-xl border border-gtSky/30 shadow-sm">
-                            <span class="text-xs font-mono font-semibold text-gtSky">TECHNICAL INTERESTS</span>
-                            <p class="text-sm text-gtNavy/85 mt-1">
-                                Custom PCB layout (Altium Designer), Embedded C/C++ firmware, I2C/SPI sensor interfaces, autonomous robotics, and 3D CAD prototyping.
-                            </p>
-                        </div>
-
-                        <div class="bg-white p-4 rounded-xl border border-gtSky/30 shadow-sm">
-                            <span class="text-xs font-mono font-semibold text-gtSky">CAMPUS & PAST ACTIVITIES</span>
-                            <p class="text-sm text-gtNavy/85 mt-1">
-                                HyTech Racing (Formula SAE Electric), Eagle Scout (BSA), Science Olympiad Officer, Beaver Works Summer Institute, and STEM/Math Tutoring.
-                            </p>
-                        </div>
-
-                        <div class="bg-white p-4 rounded-xl border border-gtSky/30 shadow-sm">
-                            <span class="text-xs font-mono font-semibold text-gtSky">HOBBIES OUTSIDE ENGINEERING</span>
-                            <p class="text-sm text-gtNavy/85 mt-1">
-                                Volleyball, digital photography, backpacking & outdoors, learning Spanish and French, and managing a custom Fabric Minecraft server.
-                            </p>
-                        </div>
+                <div class="side-stack">
+                    <div class="info-box">
+                        <span class="eyebrow mono" style="margin-bottom:3px;">Hardware &amp; Code</span>
+                        Altium Designer, Embedded C/C++ (PlatformIO), I2C/SPI/UART, Python/MATLAB, 3D CAD.
                     </div>
-
-                    <!-- Secondary Bio Image Placeholder -->
-                    <!-- EDIT HERE: Replace with a photo of you working in the lab, soldering, or with HyTech Racing -->
-                    <!-- <div class="rounded-2xl overflow-hidden border-2 border-gtRoyal bg-gtNavy text-white shadow-md">
-                        <img 
-                            src="https://placehold.co/700x420/0A192F/3B82F6?text=Lab+Bench+%2F+HyTech+Racing+Action+Photo" 
-                            alt="Bryan Lin Hardware Lab Work"
-                            class="w-full h-48 object-cover"
-                        >
-                        <div class="p-4 bg-gtNavy">
-                            <p class="text-xs font-mono text-gtSky">LAB SNAPSHOT // GEORGIA TECH ECE</p>
-                            <p class="text-xs text-gtIce/90 mt-1">
-                                Hardware prototyping, custom PCB assembly, and benchtop verification at Georgia Tech.
-                            </p>
-                        </div>
-                    </div> -->
+                    <div class="info-box">
+                        <span class="eyebrow mono" style="margin-bottom:3px;">Lab Bench</span>
+                        Oscilloscopes, function generators, DMMs, bench supplies, 0603/0402 SMD &amp; hot-air rework.
+                    </div>
+                    <div class="info-box">
+                        <span class="eyebrow mono" style="margin-bottom:3px;">Community</span>
+                        HyTech Racing, Eagle Scout, Science Olympiad, BWSI, Tutoring Plus, BranchOut!.
+                    </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- =====================================================================
-         COMPONENT 3: RESUME (ECE CAREER FAIR VERSION)
-         Requirement: Easy to view and download 1-page ECE Career Fair Resume
-         ===================================================================== -->
-    <section id="resume" class="py-16 sm:py-24 bg-ice-grid border-b border-gtSky/30">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Top Row: Title + Download / Open PDF Buttons -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+    <section id="roadmap">
+        <div class="container">
+            <span class="eyebrow mono">Roadmap</span>
+            <h2>Long-Term Goals &amp; ECE Plan</h2>
+            <p class="lead">Becoming a hardware and embedded signal processing engineer through coursework, Georgia Tech VIP research, and internships.</p>
+
+            <div class="roadmap-grid">
+                <div class="road-card current">
+                    <div>
+                        <span class="mono" style="font-size:11px;color:var(--accent);font-weight:600;">YEARS 1–2 • CURRENT</span>
+                        <h3 style="margin-top:6px;font-size:1rem;">Foundations &amp; First Internship</h3>
+                        <ul>
+                            <li>• ECE 2020, ECE 2026 (DSP), ECE 2040.</li>
+                            <li>• HyTech Racing PCBs &amp; GT VIP team.</li>
+                            <li>• Summer 2027 EE/embedded internship.</li>
+                        </ul>
+                    </div>
+                    <div class="road-foot mono">VIP + Summer 2027</div>
+                </div>
+
+                <div class="road-card">
+                    <div>
+                        <span class="mono" style="font-size:11px;color:var(--muted);">YEAR 3</span>
+                        <h3 style="margin-top:6px;font-size:1rem;">Threads &amp; Multi-Term VIP</h3>
+                        <ul>
+                            <li>• ECE 3040, ECE 3043 Lab, ECE 3084.</li>
+                            <li>• VIP sub-team lead on filtering/AFE.</li>
+                            <li>• Summer 2028 hardware/DSP internship.</li>
+                        </ul>
+                    </div>
+                    <div class="road-foot mono">VIP Lead + Summer 2028</div>
+                </div>
+
+                <div class="road-card">
+                    <div>
+                        <span class="mono" style="font-size:11px;color:var(--muted);">YEAR 4</span>
+                        <h3 style="margin-top:6px;font-size:1rem;">Senior Design &amp; Leadership</h3>
+                        <ul>
+                            <li>• Mixed-signal, DSP &amp; control electives.</li>
+                            <li>• Electrical / Capstone team leadership.</li>
+                            <li>• Full-time role or GT BS/MS ECE.</li>
+                        </ul>
+                    </div>
+                    <div class="road-foot mono">B.S. EE Graduation</div>
+                </div>
+
+                <div class="road-card">
+                    <div>
+                        <span class="mono" style="font-size:11px;color:var(--muted);">BEYOND GT</span>
+                        <h3 style="margin-top:6px;font-size:1rem;">Hardware &amp; DSP Systems</h3>
+                        <ul>
+                            <li>• Hardware or DSP systems engineering.</li>
+                            <li>• Schematic-to-field reliability &amp; EMI/EMC.</li>
+                            <li>• GT ECE alumni &amp; STEM mentorship.</li>
+                        </ul>
+                    </div>
+                    <div class="road-foot mono">Production Systems</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume">
+        <div class="container">
+            <div class="section-top">
                 <div>
-                    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-gtRoyal bg-white px-3 py-1 rounded-md border border-gtSky/40">
-                        COMPONENT 03 // CURRICULUM VITAE & RESUME
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gtNavy mt-3">
-                        ECE Career Fair Resume
-                    </h2>
-                    <p class="text-gtNavy/75 mt-1 text-base">
-                        View the interactive 1-page summary below or download the official PDF formatted for ECE Career Fair recruiting.
-                    </p>
+                    <span class="eyebrow mono">Resume</span>
+                    <h2>ECE Career Fair Resume</h2>
                 </div>
-
-                <!-- EDIT HERE: Place your PDF resume inside an "assets" folder named "Bryan_Lin_ECE_Resume.pdf" -->
-                <div class="flex flex-wrap gap-3 no-print">
-                    <a 
-                        href="assets/Bryan_Lin_ECE_Resume.pdf" 
-                        download="Bryan_Lin_ECE_Resume.pdf"
-                        class="px-5 py-3 rounded-xl bg-gtRoyal hover:bg-gtNavy text-white font-semibold text-sm transition-all shadow-md flex items-center space-x-2 border border-gtSky"
-                    >
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                        <span>Download PDF Resume</span>
-                    </a>
-                    <a 
-                        href="assets/Bryan_Lin_ECE_Resume.pdf" 
-                        target="_blank" 
-                        rel="noopener"
-                        class="px-5 py-3 rounded-xl bg-white hover:bg-gtIce text-gtRoyal font-semibold text-sm border-2 border-gtRoyal transition-all flex items-center space-x-2"
-                    >
-                        <span>Open PDF in New Tab</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    </a>
+                <div class="btn-row" style="margin-top:0;">
+                    <a href="assets/Bryan_Lin_ECE_Resume.pdf" download="Bryan_Lin_ECE_Resume.pdf" class="btn btn-primary">Download PDF</a>
+                    <a href="assets/Bryan_Lin_ECE_Resume.pdf" target="_blank" rel="noopener" class="btn btn-secondary">Open PDF ↗</a>
                 </div>
             </div>
 
-            <!-- Interactive 1-Page HTML Resume Sheet -->
-            <div class="bg-white rounded-2xl border-2 border-gtRoyal shadow-xl overflow-hidden">
-                
-                <!-- Resume Top Banner -->
-                <div class="bg-gtNavy text-white p-6 sm:p-8 border-b-4 border-gtSky">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">BRYAN LIN</h3>
-                            <p class="text-gtSky font-mono text-sm mt-1">
-                                B.S. in Electrical Engineering • Georgia Institute of Technology
-                            </p>
-                        </div>
-                        <div class="text-xs sm:text-sm font-mono text-gtIce space-y-1 sm:text-right">
-                            <p>Atlanta, GA • Citizen of the United States</p>
-                            <p>blin@gatech.edu • linkedin.com/in/bryanylin</p>
-                        </div>
+            <div class="resume-paper">
+                <div class="resume-top">
+                    <div>
+                        <h3 style="font-size:1.5rem;font-weight:800;">BRYAN LIN</h3>
+                        <p style="color:var(--muted);font-size:0.9rem;">B.S. Electrical Engineering • Georgia Institute of Technology</p>
+                    </div>
+                    <div class="mono" style="font-size:12px;color:var(--muted);text-align:right;">
+                        <div>blin368@gatech.edu • Atlanta, GA</div>
+                        <div>linkedin.com/in/bryanylin</div>
                     </div>
                 </div>
 
-                <!-- Resume Body Content -->
-                <div class="p-6 sm:p-10 space-y-8 text-sm sm:text-base">
-                    
-                    <!-- 1. EDUCATION -->
+                <div class="resume-body">
                     <div>
-                        <h4 class="text-xs font-mono font-bold uppercase tracking-widest text-gtRoyal border-b-2 border-gtSky pb-1.5 mb-4">
-                            Education
-                        </h4>
-                        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                            <div>
-                                <h5 class="font-bold text-gtNavy text-base sm:text-lg">Georgia Institute of Technology — Atlanta, GA</h5>
-                                <p class="text-gtRoyal font-medium">Bachelor of Science in Electrical Engineering</p>
-                                <p class="text-sm text-gtNavy/80 mt-1">
-                                    <strong>Concentrations (Threads):</strong> Circuit Technology & Signal and Information Processing
-                                </p>
-                                <p class="text-sm text-gtNavy/80">
-                                    <strong>Relevant Coursework:</strong> ECE Discovery Studio, Digital System Design, Signal Processing Foundations, Circuit Analysis, Differential Equations, Programming for Hardware/Software Systems (C/C++)
-                                </p>
-                            </div>
-                            <div class="sm:text-right mt-2 sm:mt-0 flex-shrink-0">
-                                <span class="inline-block px-3 py-1 rounded bg-gtIce text-gtRoyal font-mono text-xs font-semibold border border-gtSky/40">
-                                    Expected May 2029
-                                </span>
-                            </div>
-                        </div>
+                        <div class="resume-h4 mono">Education</div>
+                        <strong>Georgia Institute of Technology</strong> — B.S. in Electrical Engineering (Expected May 2029)
+                        <p style="font-size:0.9rem;color:var(--muted);margin-top:4px;">
+                            <strong style="color:var(--text);">Threads:</strong> Circuit Technology &amp; Signal and Information Processing • <strong style="color:var(--text);">Coursework:</strong> ECE Discovery Studio, Digital System Design, Signal Processing, Circuit Analysis, Differential Equations, C/C++
+                        </p>
                     </div>
 
-                    <!-- 2. TECHNICAL SKILLS -->
                     <div>
-                        <h4 class="text-xs font-mono font-bold uppercase tracking-widest text-gtRoyal border-b-2 border-gtSky pb-1.5 mb-4">
-                            Technical Skills
-                        </h4>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="bg-gtIce/70 p-4 rounded-xl border border-gtSky/30">
-                                <span class="font-mono text-xs font-bold text-gtRoyal block mb-1">EDA, PCB & CAD TOOLS</span>
-                                <p class="text-sm text-gtNavy">Altium Designer (Schematic Capture, Multi-Layer Layout, DRC, BOM Generation), SolidWorks / Autodesk Fusion 360, UltiMaker Cura (3D Printing)</p>
-                            </div>
-                            <div class="bg-gtIce/70 p-4 rounded-xl border border-gtSky/30">
-                                <span class="font-mono text-xs font-bold text-gtRoyal block mb-1">FIRMWARE & SIGNAL PROCESSING</span>
-                                <p class="text-sm text-gtNavy">Embedded C/C++ (PlatformIO, Arduino, etl::singleton), Python & MATLAB (Signal Filtering, Data Acquisition & Scripting), Git / GitHub, I2C / SPI / UART</p>
-                            </div>
-                            <div class="bg-gtIce/70 p-4 rounded-xl border border-gtSky/30 md:col-span-2">
-                                <span class="font-mono text-xs font-bold text-gtRoyal block mb-1">LAB INSTRUMENTATION & FABRICATION</span>
-                                <p class="text-sm text-gtNavy">Digital Oscilloscopes, Function Generators, Digital Multimeters (DMM), DC Bench Power Supplies, 0603/0402 SMD & Through-Hole Soldering, Hot-Air Rework, Rapid Breadboard Prototyping</p>
-                            </div>
-                        </div>
+                        <div class="resume-h4 mono">Skills</div>
+                        <p style="font-size:0.92rem;">
+                            <strong>EDA &amp; CAD:</strong> Altium Designer, SolidWorks / Fusion 360 • <strong>Firmware &amp; DSP:</strong> Embedded C/C++, PlatformIO, etl::singleton, Python, MATLAB, Git, I2C/SPI/UART • <strong>Lab:</strong> Oscilloscope, Function Generator, DMM, Bench Supply, 0603/0402 SMD Soldering
+                        </p>
                     </div>
 
-                    <!-- 3. ENGINEERING & LEADERSHIP EXPERIENCE -->
                     <div>
-                        <h4 class="text-xs font-mono font-bold uppercase tracking-widest text-gtRoyal border-b-2 border-gtSky pb-1.5 mb-4">
-                            Engineering, Research & Leadership Experience
-                        </h4>
-                        <div class="space-y-6">
-                            
-                            <!-- Experience Item 1 -->
+                        <div class="resume-h4 mono">Experience</div>
+                        <div style="display:grid;gap:16px;">
                             <div>
-                                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                                    <h5 class="font-bold text-gtNavy text-base">HyTech Racing (Georgia Tech Formula SAE Electric) — <span class="text-gtRoyal">Electrical Sub-Team Member</span></h5>
-                                    <span class="font-mono text-xs text-gtRoyal">Oct 2026 – Present | Atlanta, GA</span>
-                                </div>
-                                <ul class="list-disc list-inside text-sm text-gtNavy/90 mt-2 space-y-1.5">
-                                    <li>Design and route custom low-voltage and isolation printed circuit boards in <strong>Altium Designer</strong> for Georgia Tech’s formula-style electric racecar, adhering to strict FSAE rules for high/low-voltage galvanic isolation and clearance.</li>
-                                    <li>Engineered custom schematic libraries (200 mil pins, 100 mil grid spacing, active-low overbar notation) and surface-mount layouts using 0603/0402 passives, switching diodes, and LM555 timer indicator circuits.</li>
-                                    <li>Collaborate across powertrain, telemetry, and mechanical sub-teams during design reviews to mitigate signal noise, latency, connector pinout mismatches, and enclosure constraints.</li>
+                                <div class="proj-meta mono">Oct 2026 – Present • HyTech Racing (GT Formula SAE Electric)</div>
+                                <strong>Electrical Sub-Team Member</strong>
+                                <ul>
+                                    <li>Design and route low-voltage and isolation PCBs in Altium Designer per FSAE clearance rules.</li>
+                                    <li>Built standardized schematic symbols (200 mil pins, 100 mil spacing, active-low overbars) and 0603/0402 SMD layouts.</li>
                                 </ul>
                             </div>
-
-                            <!-- Experience Item 2 -->
                             <div>
-                                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                                    <h5 class="font-bold text-gtNavy text-base">Autonomous Vehicle Research & Science Olympiad — <span class="text-gtRoyal">Hardware / Officer Lead</span></h5>
-                                    <span class="font-mono text-xs text-gtRoyal">2025 – 2026</span>
-                                </div>
-                                <ul class="list-disc list-inside text-sm text-gtNavy/90 mt-2 space-y-1.5">
-                                    <li>Collaborated on an autonomous vehicle research team to build a self-driving robot car from scratch, integrating camera vision, proximity sensors, and real-time signal processing for obstacle detection and avoidance.</li>
-                                    <li>Designed and built an Arduino-controlled physical hovercraft prototype propelled by a rear-mounted thrust fan, optimizing air-cushion skirt pressure, mass distribution, and motor drive electronics.</li>
+                                <div class="proj-meta mono">2025 – 2026 • Autonomous Vehicle Research &amp; Science Olympiad</div>
+                                <strong>Hardware / Officer Lead</strong>
+                                <ul>
+                                    <li>Built an autonomous robot car from scratch with vision/range sensors, signal filtering, and obstacle avoidance.</li>
+                                    <li>Designed an Arduino-controlled rear-fan hovercraft prototype with tuned air-cushion lift and motor drive.</li>
                                 </ul>
                             </div>
-
-                            <!-- Experience Item 3 -->
                             <div>
-                                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                                    <h5 class="font-bold text-gtNavy text-base">Sentier Analytics — <span class="text-gtRoyal">Senior Intern</span></h5>
-                                    <span class="font-mono text-xs text-gtRoyal">Spring / Summer 2026</span>
-                                </div>
-                                <ul class="list-disc list-inside text-sm text-gtNavy/90 mt-2 space-y-1.5">
-                                    <li>Developed structured data processing and verification workflows, applying quantitative signal/data analysis and systematic debugging habits that translate directly into hardware bench validation.</li>
+                                <div class="proj-meta mono">Spring / Summer 2026 • Sentier Analytics</div>
+                                <strong>Senior Intern</strong>
+                                <ul>
+                                    <li>Built structured data verification workflows supporting analytical and bench debugging rigor.</li>
                                 </ul>
                             </div>
-
-                            <!-- Experience Item 4 -->
-                            <div>
-                                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
-                                    <h5 class="font-bold text-gtNavy text-base">Boy Scouts of America & Community Mentorship — <span class="text-gtRoyal">Eagle Scout (2025) & Mentor</span></h5>
-                                    <span class="font-mono text-xs text-gtRoyal">2024 – Present</span>
-                                </div>
-                                <ul class="list-disc list-inside text-sm text-gtNavy/90 mt-2 space-y-1.5">
-                                    <li><strong>Eagle Scout Award (2025):</strong> Planned, researched, and led volunteer construction phases for community restoration and stone wall infrastructure projects, as well as backcountry crew coordination at Philmont Scout Ranch.</li>
-                                    <li><strong>BranchOut! & Tutoring Plus Mentor:</strong> Tutored and mentored underserved youth in STEM and mathematics, adapting teaching strategies to help reluctant learners build confidence in problem-solving.</li>
-                                </ul>
-                            </div>
-
                         </div>
                     </div>
-
                 </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         COMPONENT 4: CAREER GOALS & ECE ROADMAP
-         Requirement: Long-term career aspirations and step-by-step ECE Roadmap
-         explaining "how you will get from here to there" (Includes VIPs & Internships)
-         ===================================================================== -->
-    <section id="career-goals" class="py-16 sm:py-24 bg-gtNavy text-white border-b-4 border-gtSky">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Section Header -->
-            <div class="max-w-3xl mb-12">
-                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-gtSky bg-gtRoyal/60 px-3 py-1 rounded-md border border-gtSky">
-                    COMPONENT 04 // CAREER GOALS & ECE ROADMAP
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">
-                    Long-Term Career Aspirations & My Georgia Tech ECE Roadmap
-                </h2>
-                <p class="text-gtIce/85 mt-2 text-base">
-                    A concrete strategic plan connecting my Georgia Tech coursework in <em>Circuit Technology</em> and <em>Signal & Information Processing</em>, Vertically Integrated Projects (VIP), and industry internships to a career in embedded hardware and autonomous systems.
-                </p>
-            </div>
-
-            <!-- Long-Term North Star Vision Card -->
-            <div class="bg-gtRoyal/40 border-2 border-gtSky rounded-2xl p-6 sm:p-8 mb-12 shadow-xl">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-8 space-y-3">
-                        <span class="font-mono text-xs text-gtSky uppercase tracking-wider font-semibold">LONG-TERM CAREER VISION (5–10 YEARS OUT)</span>
-                        <h3 class="text-2xl font-bold text-white">
-                            Architecting High-Reliability Embedded Hardware & Real-Time Signal Processing Systems
-                        </h3>
-                        <p class="text-gtIce/90 text-sm sm:text-base leading-relaxed">
-                            My long-term career goal is to become a <strong>Lead Hardware & Embedded Signal Processing Engineer</strong> designing mission-critical electronic systems where custom circuit boards meet real-time sensor fusion and digital signal processing (DSP). By combining my Georgia Tech threads in <strong>Circuit Technology</strong> and <strong>Signal & Information Processing</strong> with multi-semester <strong>Vertically Integrated Projects (VIP)</strong> and summer <strong>engineering internships</strong> in aerospace, defense, and electric mobility, I aim to lead teams that take autonomous perception hardware, telemetry architectures, and mixed-signal PCBs from schematic capture and algorithm design through field deployment.
-                        </p>
-                    </div>
-                    <div class="lg:col-span-4 bg-gtNavy border border-gtSky/60 rounded-xl p-5 space-y-2.5 text-xs font-mono">
-                        <div class="text-gtSky font-bold border-b border-gtRoyal pb-1.5">TARGET ROLES & PATHWAY</div>
-                        <div class="flex justify-between"><span class="text-gtIce/70">Role 01:</span><span class="text-white">Embedded Hardware Engineer</span></div>
-                        <div class="flex justify-between"><span class="text-gtIce/70">Role 02:</span><span class="text-white">Signal Processing / DSP Eng.</span></div>
-                        <div class="flex justify-between"><span class="text-gtIce/70">Role 03:</span><span class="text-white">Mixed-Signal PCB Architect</span></div>
-                        <div class="flex justify-between"><span class="text-gtIce/70">Threads:</span><span class="text-gtSky">Circuits + Signal Processing</span></div>
-                        <div class="flex justify-between"><span class="text-gtIce/70">Experiential:</span><span class="text-gtSky">GT VIP + Summer Internships</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step-by-Step Interactive ECE Roadmap ("How I Will Get From Here to There") -->
-            <div class="mb-6 flex items-center justify-between">
-                <h3 class="text-xl font-bold text-white flex items-center space-x-2">
-                    <span class="w-3 h-3 rounded-full bg-gtSky"></span>
-                    <span>How I Will Get From Here to There: 4-Stage ECE Roadmap</span>
-                </h3>
-                <span class="text-xs font-mono text-gtSky hidden sm:inline">COURSES • VIP RESEARCH • INTERNSHIPS • LEADERSHIP</span>
-            </div>
-
-            <!-- 4-Stage Roadmap Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Stage 1: Years 1–2 -->
-                <div class="bg-gtNavy border-2 border-gtSky rounded-2xl p-6 flex flex-col justify-between hover:bg-gtRoyal/30 transition-all">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded bg-gtSky text-gtNavy font-mono text-xs font-bold">STAGE 01 // YEARS 1–2</span>
-                            <span class="text-xs font-mono text-gtSky">CURRENT PHASE</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">Foundations, HyTech Racing & First Internship</h4>
-                        <p class="text-xs text-gtIce/80 mb-4">
-                            Mastering core circuit analysis, C/C++ firmware, and signal fundamentals while building real vehicle hardware and joining a Georgia Tech VIP team.
-                        </p>
-                        <ul class="space-y-2 text-xs sm:text-sm text-gtIce">
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Complete ECE 2020, ECE 2026 (Intro to Signal Processing), and ECE 2040 (Circuit Analysis) with distinction.</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Route custom low-voltage & sensor PCBs on <strong>HyTech Racing</strong> using Altium Designer and join a <strong>Georgia Tech Vertically Integrated Project (VIP)</strong> team focused on autonomous systems or embedded sensing.</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Secure a <strong>Summer 2027 Electrical Engineering / Embedded Internship</strong> (targeting aerospace, defense, or national lab programs such as GTRI, TI, Honeywell, or NASA).</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-gtRoyal text-[11px] font-mono text-gtSky">
-                        MILESTONE: VIP Onboarding + Summer 2027 Internship
-                    </div>
-                </div>
-
-                <!-- Stage 2: Year 3 -->
-                <div class="bg-gtNavy border border-gtRoyal hover:border-gtSky rounded-2xl p-6 flex flex-col justify-between transition-all">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded bg-gtRoyal text-gtIce font-mono text-xs font-bold border border-gtSky/50">STAGE 02 // YEAR 3</span>
-                            <span class="text-xs font-mono text-gtIce/70">DEPTH PHASE</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">Thread Specialization, Multi-Term VIP & Industry Internship</h4>
-                        <p class="text-xs text-gtIce/80 mb-4">
-                            Advancing into upper-level <em>Circuit Technology</em> and <em>Signal & Information Processing</em> coursework while taking technical ownership in VIP and summer R&D.
-                        </p>
-                        <ul class="space-y-2 text-xs sm:text-sm text-gtIce">
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Complete ECE 3040 (Microelectronic Circuits), ECE 3043 (Microelectronics Lab), and ECE 3084 (Signals & Systems) + DSP electives (ECE 4270).</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Continue multi-semester <strong>VIP research</strong> as a sub-team lead, developing real-time sensor filtering algorithms and custom analog front-end hardware.</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Complete a <strong>Summer 2028 Hardware / DSP Engineering Internship</strong> working on high-speed mixed-signal boards, radar/communications, or autonomous vehicle electronics.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-gtRoyal text-[11px] font-mono text-gtSky">
-                        MILESTONE: Multi-Semester VIP Lead + Summer 2028 Internship
-                    </div>
-                </div>
-
-                <!-- Stage 3: Year 4 -->
-                <div class="bg-gtNavy border border-gtRoyal hover:border-gtSky rounded-2xl p-6 flex flex-col justify-between transition-all">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded bg-gtRoyal text-gtIce font-mono text-xs font-bold border border-gtSky/50">STAGE 03 // YEAR 4</span>
-                            <span class="text-xs font-mono text-gtIce/70">CAPSTONE PHASE</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">Senior Design Capstone & Systems Leadership</h4>
-                        <p class="text-xs text-gtIce/80 mb-4">
-                            Synthesizing analog/digital circuits, PCB signal integrity, and embedded DSP into an industry-sponsored Senior Design project.
-                        </p>
-                        <ul class="space-y-2 text-xs sm:text-sm text-gtIce">
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Take advanced electives in Analog Filter Design, High-Speed PCB Signal Integrity, Embedded DSP, and Control Systems.</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Serve as Electrical Lead on HyTech Racing or Senior Design Capstone Team Lead, mentoring younger students in Altium and firmware bring-up.</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Leverage previous summer internships to convert return offers or pursue Georgia Tech’s BS/MS Fast-Track program in ECE.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-gtRoyal text-[11px] font-mono text-gtSky">
-                        MILESTONE: B.S. EE Graduation & Capstone Prototype
-                    </div>
-                </div>
-
-                <!-- Stage 4: Beyond GT -->
-                <div class="bg-gtNavy border border-gtRoyal hover:border-gtSky rounded-2xl p-6 flex flex-col justify-between transition-all">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-2.5 py-1 rounded bg-gtRoyal text-gtIce font-mono text-xs font-bold border border-gtSky/50">STAGE 04 // BEYOND GT</span>
-                            <span class="text-xs font-mono text-gtIce/70">INDUSTRY IMPACT</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-2">Full-Time Hardware & Signal Processing Architecture</h4>
-                        <p class="text-xs text-gtIce/80 mb-4">
-                            Transitioning into industry to architect production-grade hardware and real-time signal processing systems for autonomous and clean-tech platforms.
-                        </p>
-                        <ul class="space-y-2 text-xs sm:text-sm text-gtIce">
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Launch full-time career as an Electrical Hardware, Embedded Systems, or Signal Processing Engineer.</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Lead full product lifecycles from schematic/algorithm co-design and DFM/DFT to EMI/EMC compliance.</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-gtSky font-bold">▸</span>
-                                <span>Give back as a Georgia Tech ECE alumni mentor, VIP industry advisor, and community STEM volunteer.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-3 border-t border-gtRoyal text-[11px] font-mono text-gtSky">
-                        MILESTONE: Production Hardware in the Field
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
 
-    <!-- =====================================================================
-         COMPONENT 5: TECHNICAL PROJECT SAMPLES & DISCOVERY PROJECT FEATURE
-         Requirements:
-         - Featured Discovery Project Showcase with 400+ word overview structured
-           with headers: "The Problem", "The Process", and "The Outcome"
-         - Media gallery for user-taken photos, schematics, and optional video
-         - Scalable Additional Projects Grid that is effortless to add to over time
-         ===================================================================== -->
-    <section id="projects" class="py-16 sm:py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Section Header -->
-            <div class="max-w-3xl mb-12">
-                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-gtRoyal bg-gtIce px-3 py-1 rounded-md border border-gtSky/40">
-                    COMPONENT 05 // SCALABLE TECHNICAL PORTFOLIO
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-gtNavy mt-3">
-                    Discovery Project Feature & Technical Portfolio
-                </h2>
-                <p class="text-gtNavy/75 mt-2 text-base">
-                    The heart of my ePortfolio—featuring an in-depth technical case study of my Custom USB-C LM555 Astable LED Driver PCB followed by a scalable archive of my embedded C++ firmware, vehicle hardware, and electromechanical builds.
-                </p>
-            </div>
-
-            <!-- =================================================================
-                 PART 5A: FEATURED DISCOVERY PROJECT SHOWCASE (400+ WORDS)
-                 Featured Project: Custom USB Type-C LM555 Astable LED Driver PCB
-                 Structured with "The Problem", "The Process", and "The Outcome"
-                 ================================================================= -->
-            <div class="bg-gtIce border-2 border-gtRoyal rounded-3xl overflow-hidden shadow-xl mb-20">
-                
-                <!-- Top Discovery Feature Banner -->
-                <div class="bg-gtNavy text-white px-6 py-5 sm:px-10 sm:py-6 border-b-4 border-gtSky flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                            <span class="px-2.5 py-0.5 rounded bg-gtSky text-gtNavy font-mono text-xs font-bold uppercase">
-                                ★ Featured Discovery Project Showcase
-                            </span>
-                            <span class="font-mono text-xs text-gtIce/80">
-                                Altium Designer & Hardware Bring-Up • 580+ Word Technical Case Study
-                            </span>
-                        </div>
-                        <!-- EDIT HERE: Your Discovery Project Title -->
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
-                            Custom USB Type-C LM555 Astable Oscillator & Six-Channel SMD LED Driver PCB
-                        </h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2 text-xs font-mono">
-                        <span class="px-3 py-1.5 rounded-lg bg-gtRoyal border border-gtSky text-white">Altium Designer</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-gtRoyal border border-gtSky text-white">LM555 Astable Timing</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-gtRoyal border border-gtSky text-white">USB Type-C Power</span>
-                        <span class="px-3 py-1.5 rounded-lg bg-gtRoyal border border-gtSky text-white">0603 SMD Layout</span>
-                    </div>
-                </div>
-
-                <!-- Discovery Project Main Content Grid -->
-                <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
-                    
-                    <!-- Left 7 Columns: 400+ Word Structured Overview ("The Problem", "The Process", "The Outcome") -->
-                    <div class="lg:col-span-7 space-y-6 text-gtNavy leading-relaxed">
-
-                        <!-- SECTION 1: THE PROBLEM -->
-                        <div class="bg-white p-6 rounded-2xl border border-gtSky/30 shadow-sm space-y-3">
-                            <div class="flex items-center space-x-2">
-                                <span class="px-2.5 py-1 rounded bg-gtNavy text-gtSky font-mono text-xs font-bold">01</span>
-                                <h4 class="text-xl font-extrabold text-gtNavy">The Problem: Fragile Breadboard Clocks & Unstandardized Schematic Libraries</h4>
-                            </div>
-                            <p class="text-sm sm:text-base text-gtNavy/90">
-                                In complex electrical systems—such as Formula SAE Electric vehicle sub-assemblies on Georgia Tech’s <strong>HyTech Racing</strong> or standalone lab test fixtures—engineers frequently need a deterministic, hardware-timed square-wave oscillator and visual status array that operates independently of microcontroller software execution. When built on solderless breadboards using through-hole components and loose jumper wires, analog timing circuits suffer from stray parasitic capacitance, intermittent contact resistance, and mechanical failure under vibration. Additionally, powering benchtop prototypes from bulky bench supplies limits portability compared to a universal 5V <strong>USB Type-C</strong> power interface.
-                            </p>
-                            <p class="text-sm sm:text-base text-gtNavy/90">
-                                Beyond physical fragility, many early-stage PCB designs fail during manufacturing or bring-up due to inconsistent CAD library management—such as mismatched pin mappings, unverified surface-mount land patterns, or cluttered schematics. For my Discovery Project, I set out to engineer a compact, manufacturable <strong>USB Type-C powered LM555 astable oscillator PCB</strong> driving six surface-mount LEDs in <strong>Altium Designer</strong>, establishing a rigorous, repeatable hardware workflow from custom library creation to Design Rule Check (DRC) verification.
-                            </p>
-                        </div>
-
-                        <!-- SECTION 2: THE PROCESS -->
-                        <div class="bg-white p-6 rounded-2xl border border-gtSky/30 shadow-sm space-y-3">
-                            <div class="flex items-center space-x-2">
-                                <span class="px-2.5 py-1 rounded bg-gtRoyal text-white font-mono text-xs font-bold">02</span>
-                                <h4 class="text-xl font-extrabold text-gtNavy">The Process: Custom Altium Libraries, RC Waveform Math & 0603 SMD Routing</h4>
-                            </div>
-                            <p class="text-sm sm:text-base text-gtNavy/90">
-                                Following a structured hardware engineering workflow, I divided the project into three stages: <strong>Standardized CAD Library Engineering</strong>, <strong>Astable Timing & USB-C Power Architecture</strong>, and <strong>Multi-Layer PCB Layout & DRC Verification</strong>.
-                            </p>
-                            <p class="text-sm sm:text-base text-gtNavy/90">
-                                In Stage 1, I built custom schematic symbols and IPC-compliant PCB footprints in <strong>Altium Designer</strong> rather than relying on unverified third-party libraries. Every custom symbol was constructed to strict drafting standards: <strong>200 mil pin lengths</strong>, <strong>100 mil minimum pin spacing</strong>, thematic pin grouping (power supply pins placed in the top-left, ground pins in the bottom-right), and explicit active-low overbar notation (<code class="font-mono text-xs bg-gtIce px-1.5 py-0.5 rounded">R\E\S\E\T\</code>) on the LM555 timer IC. I also embedded structured component parameter fields (manufacturer part numbers, tolerances, dielectric ratings, and package codes) directly into each library part for automated Bill of Materials (BOM) generation.
-                            </p>
-                            <p class="text-sm sm:text-base text-gtNavy/90">
-                                In Stage 2, I designed the power and timing schematic. I configured a <strong>USB Type-C receptacle</strong> with dedicated <code class="font-mono text-xs bg-gtIce px-1.5 py-0.5 rounded">5.1kΩ</code> pull-down resistors on the <code class="font-mono text-xs bg-gtIce px-1.5 py-0.5 rounded">CC1</code> and <code class="font-mono text-xs bg-gtIce px-1.5 py-0.5 rounded">CC2</code> configuration channel pins so upstream USB-C sources reliably negotiate a 5V VBUS supply. I then calculated the charging and discharging RC time constants (tH = 0.693(R_1 + R_2)C$ and tL = 0.693 R_2 C) around the <strong>LM555 timer in astable mode</strong>, selecting <strong>0603 surface-mount</strong> chip resistors and multi-layer ceramic capacitors (MLCCs) alongside a <code class="font-mono text-xs bg-gtIce px-1.5 py-0.5 rounded">100nF</code> bypass capacitor on the control/supply rails to suppress switching transients. The output stage was engineered to drive six parallel branches of <strong>Kingbright APT1608SYCK-J3-PRV yellow 0603 SMD LEDs</strong> with individual current-limiting resistors.
-                            </p>
-                            <p class="text-sm sm:text-base text-gtNavy/90">
-                                In Stage 3, I placed and routed the board in Altium’s PCB editor. I positioned the decoupling capacitor immediately adjacent to the LM555 <code class="font-mono text-xs bg-gtIce px-1.5 py-0.5 rounded">VCC</code> pin, arranged the six Kingbright LEDs symmetrically for clear visual diagnostics, widened the 5V power traces to minimize resistive drop, and poured a continuous copper ground plane stitched with vias to ensure a low-inductance return path.
-                            </p>
-                        </div>
-
-                        <!-- SECTION 3: THE OUTCOME -->
-                        <div class="bg-white p-6 rounded-2xl border border-gtSky/30 shadow-sm space-y-3">
-                            <div class="flex items-center space-x-2">
-                                <span class="px-2.5 py-1 rounded bg-gtSky text-gtNavy font-mono text-xs font-bold">03</span>
-                                <h4 class="text-xl font-extrabold text-gtNavy">The Outcome: Zero-Error DRC Layout & Foundation for Vehicle Hardware</h4>
-                            </div>
-                            <p class="text-sm sm:text-base text-gtNavy/90">
-                                The final PCB design passed all automated <strong>Design Rule Checks (DRC)</strong> in Altium Designer with zero clearance, short-circuit, or unrouted-net violations, shrinking a cluttered breadboard circuit into a sleek, pocket-sized 0603 surface-mount assembly ready for Gerber export and fabrication. The RC timing network and decoupling architecture produce a clean, deterministic square-wave output signal that drives all six yellow SMD LEDs at uniform brightness from any standard USB Type-C cable.
-                            </p>
-                            <p class="text-sm sm:text-base text-gtNavy/90">
-                                Most importantly, this Discovery Project established the exact Altium Designer discipline—custom symbol/footprint verification, 0603/0402 passive selection, and signal/power integrity layout—that I now use on <strong>HyTech Racing</strong> and will carry into my <em>Circuit Technology</em> and <em>Signal & Information Processing</em> coursework, <strong>Georgia Tech VIP research</strong>, and future hardware engineering internships.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <!-- Right 5 Columns: Interactive Media Gallery (PCB Layout, Schematic, 3D Render, Optional Video) -->
-                    <div class="lg:col-span-5 space-y-6">
-                        
-                        <div class="bg-gtNavy text-white rounded-2xl p-6 border-2 border-gtRoyal shadow-lg">
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="font-mono text-xs text-gtSky uppercase font-bold">PROJECT VISUALS & VIDEO GALLERY</span>
-                                <span class="text-[11px] font-mono bg-gtRoyal px-2 py-0.5 rounded text-gtIce">Student-Created Media</span>
-                            </div>
-                            <p class="text-xs text-gtIce/80 mb-4">
-                                Click the tabs below to inspect my Altium PCB layout, custom schematic capture, hardware prototype view, and optional video demonstration.
-                            </p>
-
-                            <!-- Media Switcher Tabs -->
-                            <div class="grid grid-cols-2 gap-2 mb-4 text-xs font-mono">
-                                <button onclick="switchDiscoveryMedia('pcb')" id="tab-pcb" class="discovery-tab bg-gtSky text-gtNavy font-bold py-2 px-3 rounded-lg border border-gtSky transition-all text-left">
-                                    1. Altium PCB Layout
-                                </button>
-                                <button onclick="switchDiscoveryMedia('schematic')" id="tab-schematic" class="discovery-tab bg-gtRoyal/60 text-gtIce hover:bg-gtRoyal py-2 px-3 rounded-lg border border-gtSky/40 transition-all text-left">
-                                    2. Circuit Schematic
-                                </button>
-                                <button onclick="switchDiscoveryMedia('photo')" id="tab-photo" class="discovery-tab bg-gtRoyal/60 text-gtIce hover:bg-gtRoyal py-2 px-3 rounded-lg border border-gtSky/40 transition-all text-left">
-                                    3. Hardware / 3D View
-                                </button>
-                                <button onclick="switchDiscoveryMedia('video')" id="tab-video" class="discovery-tab bg-gtRoyal/60 text-gtIce hover:bg-gtRoyal py-2 px-3 rounded-lg border border-gtSky/40 transition-all text-left">
-                                    4. Video Demo (Opt.)
-                                </button>
-                            </div>
-
-                            <!-- Media Viewport 1: Altium PCB Layout (Default) -->
-                            <!-- Uses your local "assets/pcb.png" file! -->
-                            <div id="media-pcb" class="discovery-media-panel space-y-3">
-                                <div class="rounded-xl overflow-hidden border border-gtSky bg-gtRoyal/30 aspect-video relative">
-                                    <img 
-                                        src="assets/pcb.png" 
-                                        alt="Altium Designer PCB Layout of USB-C LM555 Astable LED Driver created by Bryan Lin"
-                                        onerror="this.src='https://placehold.co/800x450/1E3A8A/EFF6FF?text=Altium+Designer+PCB+Layout+%28assets%2Fpcb.png%29'"
-                                        class="w-full h-full object-cover"
-                                    >
-                                    <span class="absolute top-2 left-2 bg-gtNavy/90 border border-gtSky text-gtIce text-[10px] font-mono px-2 py-1 rounded">
-                                        CREATED IN ALTIUM DESIGNER BY BRYAN LIN
-                                    </span>
-                                </div>
-                                <p class="text-xs text-gtIce/90 leading-relaxed">
-                                    <strong>Caption:</strong> Custom PCB layout routed in Altium Designer featuring USB Type-C power input, the LM555 astable oscillator, 0603 SMD passives, and six Kingbright yellow LEDs.
-                                </p>
-                            </div>
-
-                            <!-- Media Viewport 2: Schematic Diagram -->
-                            <!-- EDIT HERE: Save a screenshot of your schematic as "assets/discovery_schematic.png" -->
-                            <div id="media-schematic" class="discovery-media-panel hidden space-y-3">
-                                <div class="rounded-xl overflow-hidden border border-gtSky bg-gtRoyal/30 aspect-video relative">
-                                    <img 
-                                        src="assets/discovery_schematic.png" 
-                                        alt="Electrical schematic captured by Bryan Lin"
-                                        onerror="this.src='assets/schematic.png'"
-                                        class="w-full h-full object-cover"
-                                    >
-                                    <span class="absolute top-2 left-2 bg-gtNavy/90 border border-gtSky text-gtIce text-[10px] font-mono px-2 py-1 rounded">
-                                        ORIGINAL SCHEMATIC CAPTURE
-                                    </span>
-                                </div>
-                                <p class="text-xs text-gtIce/90 leading-relaxed">
-                                    <strong>Caption:</strong> Complete electrical schematic captured in Altium Designer adhering to 200 mil pin lengths, 100 mil spacing, active-low <code class="text-gtSky">R\E\S\E\T\</code> overbar notation, and thematic pin grouping.
-                                </p>
-                            </div>
-
-                            <!-- Media Viewport 3: Hardware / 3D View -->
-                            <!-- EDIT HERE: Point to a 3D render or physical board photo -->
-                            <div id="media-photo" class="discovery-media-panel hidden space-y-3">
-                                <div class="rounded-xl overflow-hidden border border-gtSky bg-gtRoyal/30 aspect-video relative">
-                                    <img 
-                                        src="assets/3d.png" 
-                                        alt="3D Render or Hardware Photo of USB-C LM555 PCB"
-                                        onerror="this.src='https://placehold.co/800x450/0A192F/60A5FA?text=3D+PCB+Render+%2F+Assembled+Board+Photo'"
-                                        class="w-full h-full object-cover"
-                                    >
-                                    <span class="absolute top-2 left-2 bg-gtNavy/90 border border-gtSky text-gtIce text-[10px] font-mono px-2 py-1 rounded">
-                                        CREATED BY BRYAN LIN
-                                    </span>
-                                </div>
-                                <p class="text-xs text-gtIce/90 leading-relaxed">
-                                    <strong>Caption:</strong> 3D visualization and component placement verification of the 0603 SMD LED array and USB-C connector footprint.
-                                </p>
-                            </div>
-
-                            <!-- Media Viewport 4: Optional Video Showcase -->
-                            <!-- EDIT HERE: Drop an MP4 file in "assets/discovery_demo.mp4" OR paste a YouTube embed iframe -->
-                            <div id="media-video" class="discovery-media-panel hidden space-y-3">
-                                <div class="rounded-xl overflow-hidden border border-gtSky bg-gtNavy aspect-video flex flex-col items-center justify-center p-4 text-center relative">
-                                    <video controls class="w-full h-full rounded-lg bg-gtNavy" poster="https://placehold.co/800x450/0A192F/60A5FA?text=Optional+Video+Showcase">
-                                        <source src="assets/discovery_demo.mp4" type="video/mp4">
-                                        Your browser does not support HTML5 video.
-                                    </video>
-                                </div>
-                                <p class="text-xs text-gtIce/90 leading-relaxed">
-                                    <strong>Video Showcase:</strong> Demonstration of functioning PCB when connected to USB C power.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Discovery Project Key Specifications Box -->
-                        <div class="bg-white rounded-2xl p-6 border border-gtSky/40 shadow-sm space-y-4">
-                            <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-gtRoyal border-b border-gtIce pb-2">
-                                Discovery Project Engineering Summary
-                            </h4>
-                            <div class="grid grid-cols-2 gap-3 text-xs">
-                                <div class="bg-gtIce p-3 rounded-lg">
-                                    <span class="font-mono text-gtRoyal block">TIMER ARCHITECTURE</span>
-                                    <span class="font-bold text-gtNavy">LM555 Astable Mode</span>
-                                </div>
-                                <div class="bg-gtIce p-3 rounded-lg">
-                                    <span class="font-mono text-gtRoyal block">POWER INTERFACE</span>
-                                    <span class="font-bold text-gtNavy">USB Type-C (5.1kΩ CC)</span>
-                                </div>
-                                <div class="bg-gtIce p-3 rounded-lg">
-                                    <span class="font-mono text-gtRoyal block">OPTICAL OUTPUT</span>
-                                    <span class="font-bold text-gtNavy">6x Kingbright 0603 LEDs</span>
-                                </div>
-                                <div class="bg-gtIce p-3 rounded-lg">
-                                    <span class="font-mono text-gtRoyal block">PASSIVE PACKAGES</span>
-                                    <span class="font-bold text-gtNavy">0603 SMD Resistors/MLCCs</span>
-                                </div>
-                            </div>
-
-                            <!-- Five Discovery Showcase Questions Addressed Checklist -->
-                            <div class="pt-2">
-                                <p class="text-xs font-mono font-semibold text-gtRoyal mb-2">
-                                    5 DISCOVERY SHOWCASE QUESTIONS ADDRESSED:
-                                </p>
-                                <ul class="text-xs text-gtNavy/85 space-y-1.5">
-                                    <li>✓ <strong>Q1 (Project Goal):</strong> Compact USB-C hardware clock & standardized Altium library workflow.</li>
-                                    <li>✓ <strong>Q2 (Design Process):</strong> Custom symbols/footprints → RC calculations → 2-layer SMD routing.</li>
-                                    <li>✓ <strong>Q3 (Technical Challenges):</strong> Enforced 200/100 mil symbol rules, USB-C CC pull-downs & ground pour.</li>
-                                    <li>✓ <strong>Q4 (Measurable Results):</strong> Zero-error DRC verification & uniform 6-channel SMD LED drive.</li>
-                                    <li>✓ <strong>Q5 (Next Steps @ GT):</strong> Scaling PCB layout standards to HyTech Racing, VIP & internships.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- =================================================================
-                 PART 5B: SCALABLE ADDITIONAL TECHNICAL PROJECTS GRID
-                 Filterable by category + Click any project for full modal case study
-                 ================================================================= -->
-            <div class="space-y-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-gtIce pb-6">
-                    <div>
-                        <span class="font-mono text-xs font-bold text-gtRoyal uppercase">SCALABLE PROJECT ARCHIVE (ADD PROJECTS THROUGHOUT GT)</span>
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-gtNavy mt-1">
-                            Additional Hardware, PCB & Embedded Projects
-                        </h3>
-                        <p class="text-sm text-gtNavy/75 mt-1">
-                            Filter by engineering domain or click <strong>"Read Full Case Study"</strong> on any card to view its Problem / Process / Outcome write-up.
-                        </p>
-                    </div>
-
-                    <!-- Category Filter Buttons -->
-                    <div class="flex flex-wrap gap-2" id="project-filters">
-                        <button onclick="filterProjects('All')" data-filter="All" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gtNavy text-white border border-gtNavy transition-all">
-                            All Projects
-                        </button>
-                        <button onclick="filterProjects('PCB Design')" data-filter="PCB Design" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-gtIce text-gtRoyal hover:bg-gtRoyal hover:text-white border border-gtSky/40 transition-all">
-                            PCB Design (Altium)
-                        </button>
-                        <button onclick="filterProjects('Embedded C++')" data-filter="Embedded C++" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-gtIce text-gtRoyal hover:bg-gtRoyal hover:text-white border border-gtSky/40 transition-all">
-                            Embedded C++
-                        </button>
-                        <button onclick="filterProjects('Hardware Prototyping')" data-filter="Hardware Prototyping" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-gtIce text-gtRoyal hover:bg-gtRoyal hover:text-white border border-gtSky/40 transition-all">
-                            Hardware Prototyping
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Dynamic Projects Grid (Populated automatically from the JS array below) -->
-                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Populated via JavaScript so adding new projects takes 10 seconds! -->
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         PROJECT DETAIL MODAL (Opens when clicking any scalable project card)
-         ===================================================================== -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-gtNavy/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white border-2 border-gtSky rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl my-8">
-            <!-- Modal Header -->
-            <div class="bg-gtNavy text-white px-6 py-4 border-b-2 border-gtSky flex items-center justify-between">
+    <!-- Showcase Image Lightbox Modal -->
+    <div class="modal-backdrop hidden" id="lightbox">
+        <div class="lightbox-box">
+            <div class="modal-head">
                 <div>
-                    <span id="modal-category" class="font-mono text-xs text-gtSky uppercase">CATEGORY</span>
-                    <h3 id="modal-title" class="text-xl font-bold text-white">Project Title</h3>
+                    <span class="eyebrow mono" id="lb-label" style="margin-bottom:2px;">SHOWCASE VIEW</span>
+                    <h3 id="lb-title"></h3>
                 </div>
-                <button onclick="closeProjectModal()" aria-label="Close Modal" class="p-1.5 rounded-lg bg-gtRoyal hover:bg-gtSky text-white transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+                <button class="modal-close mono" onclick="closeLightbox()">Close ✕</button>
             </div>
-
-            <!-- Modal Body -->
-            <div class="p-6 sm:p-8 space-y-6 max-h-[80vh] overflow-y-auto">
-                <img id="modal-image" src="" alt="Project Visual" class="w-full h-60 object-cover rounded-xl border border-gtSky/40 bg-gtNavy">
-                
-                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
-
-                <div class="space-y-4 text-sm sm:text-base text-gtNavy/90 leading-relaxed">
-                    <div class="bg-gtIce p-4 rounded-xl border border-gtSky/30">
-                        <h4 class="font-mono text-xs font-bold uppercase text-gtRoyal mb-1">01 // THE PROBLEM</h4>
-                        <p id="modal-problem"></p>
-                    </div>
-                    <div class="bg-gtIce p-4 rounded-xl border border-gtSky/30">
-                        <h4 class="font-mono text-xs font-bold uppercase text-gtRoyal mb-1">02 // THE PROCESS</h4>
-                        <p id="modal-process"></p>
-                    </div>
-                    <div class="bg-gtIce p-4 rounded-xl border border-gtSky/30">
-                        <h4 class="font-mono text-xs font-bold uppercase text-gtRoyal mb-1">03 // THE OUTCOME</h4>
-                        <p id="modal-outcome"></p>
-                    </div>
-                </div>
+            <div class="lightbox-stage">
+                <img id="lb-img" src="" alt="">
             </div>
-
-            <!-- Modal Footer -->
-            <div class="bg-gtIce px-6 py-3 border-t border-gtSky/30 flex justify-end">
-                <button onclick="closeProjectModal()" class="px-5 py-2 rounded-xl bg-gtRoyal hover:bg-gtNavy text-white text-xs font-mono font-bold transition-colors">
-                    Close Case Study
-                </button>
+            <div class="lightbox-foot">
+                <span id="lb-caption"></span>
+                <span class="mono" style="font-size:11px;">Press Esc or click outside to close</span>
             </div>
         </div>
     </div>
 
-    <!-- =====================================================================
-         FOOTER
-         ===================================================================== -->
-    <footer class="bg-gtNavy text-gtIce border-t-2 border-gtRoyal py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center space-x-3">
-                <div class="w-8 h-8 rounded-lg bg-gtRoyal border border-gtSky flex items-center justify-center font-mono font-bold text-xs text-white">
-                    BL
-                </div>
+    <!-- Project Case Study Modal -->
+    <div class="modal-backdrop hidden" id="modal">
+        <div class="modal-box">
+            <div class="modal-head">
                 <div>
-                    <p class="text-sm font-bold text-white">Bryan Lin • Electrical Engineering ePortfolio</p>
-                    <p class="text-xs font-mono text-gtSky">Georgia Institute of Technology • School of Electrical and Computer Engineering</p>
+                    <span class="eyebrow mono" id="m-cat" style="margin-bottom:2px;"></span>
+                    <h3 id="m-title"></h3>
+                </div>
+                <button class="modal-close mono" onclick="closeModal()">Close ✕</button>
+            </div>
+            <div class="modal-body">
+                <img id="m-img" class="modal-img" src="" alt="">
+                <div class="tag-row mono" id="m-tags"></div>
+                <div class="modal-step">
+                    <span class="eyebrow mono">The Problem</span>
+                    <p id="m-problem"></p>
+                </div>
+                <div class="modal-step">
+                    <span class="eyebrow mono">The Process</span>
+                    <p id="m-process"></p>
+                </div>
+                <div class="modal-step">
+                    <span class="eyebrow mono">The Outcome</span>
+                    <p id="m-outcome"></p>
                 </div>
             </div>
-            <div class="flex flex-wrap gap-4 text-xs font-mono">
-                <a href="#welcome" class="hover:text-gtSky">1. Welcome</a>
-                <a href="#about" class="hover:text-gtSky">2. Biography</a>
-                <a href="#resume" class="hover:text-gtSky">3. Resume</a>
-                <a href="#career-goals" class="hover:text-gtSky">4. Career Goals</a>
-                <a href="#projects" class="hover:text-gtSky">5. Projects</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-row">
+            <div>
+                <strong style="color:var(--text);">Bryan Lin</strong> • Georgia Tech ECE
+            </div>
+            <div class="footer-contact mono">
+                <a href="mailto:blin368@gatech.edu">blin368@gatech.edu</a>
+                <span>Atlanta, GA</span>
+                <a href="https://www.linkedin.com/in/bryanylin/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a href="https://github.com/blin368" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
         </div>
     </footer>
 
-    <!-- =====================================================================
-         JAVASCRIPT: EASY-TO-EDIT PROJECT DATA & INTERACTIVITY
-         ===================================================================== -->
     <script>
-        /* =====================================================================
-           EDIT HERE: SCALABLE TECHNICAL PROJECTS DATABASE
-           To add a new project later in your Georgia Tech career:
-           1. Copy one of the { ... } blocks below.
-           2. Paste it at the top of the `ADDITIONAL_PROJECTS` array.
-           3. Update title, category, date, image, tags, problem, process, outcome!
-           ===================================================================== */
-        const ADDITIONAL_PROJECTS = [
+        const SHOWCASE_MEDIA = {
+            pcb: {
+                imgId: "img-pcb",
+                title: "Altium Designer PCB Layout",
+                caption: "Custom PCB layout routed in Altium Designer with USB-C power input, LM555 astable timing, 0603 SMD passives, and six yellow LEDs."
+            },
+            schematic: {
+                imgId: "img-schematic",
+                title: "USB-C LM555 Schematic Capture",
+                caption: "Schematic built in Altium Designer using 200 mil pin lengths, 100 mil spacing, and active-low reset notation."
+            },
+            photo: {
+                imgId: "img-photo",
+                title: "3D Board & Component Placement",
+                caption: "3D placement check for the USB Type-C receptacle and six 0603 LEDs."
+            },
+            video: {
+                imgId: "img-video",
+                title: "USB-C Powered Demo GIF",
+                caption: "Board powered over USB-C."
+            }
+        };
+
+        const PROJECTS = [
             {
-                id: "embedded-sensor-cli",
-                title: "BME280 Dual I2C/SPI C++ Firmware Architecture",
+                id: "bme280-cpp",
+                title: "BME280 Dual I2C/SPI C++ Firmware",
                 category: "Embedded C++",
-                date: "PlatformIO & Git Bash • Fall 2026",
+                date: "Fall 2026 • PlatformIO",
                 image: "assets/bmi.png",
-                tags: ["Embedded C++", "PlatformIO", "etl::singleton", "I2C & SPI Interfaces"],
-                summary: "Developed modular C++ microcontroller firmware in PlatformIO implementing abstracted BMEI2CInterface and BMESPIInterface classes to poll a BME280 sensor and toggle onboard status LEDs.",
-                problem: "Hardcoding communication protocols into sensor application logic makes it difficult to swap between I2C and SPI buses when hardware pin constraints change on a vehicle or test bench.",
-                process: "Architected clean C++ component abstractions in PlatformIO using Git Bash and Embedded Template Library patterns (such as etl::singleton), separating register-level BME280 telemetry reads from the underlying I2C and SPI transport layers.",
-                outcome: "Enabled seamless switching between I2C and SPI communication with deterministic sensor polling and real-time onboard LED status feedback."
+                tags: ["C++", "PlatformIO", "etl::singleton", "I2C / SPI"],
+                summary: "Abstracted BMEI2CInterface and BMESPIInterface classes in PlatformIO to read a BME280 sensor and drive LEDs.",
+                problem: "Hardcoding bus calls into sensor logic makes switching between I2C and SPI cumbersome when pinouts change.",
+                process: "Built modular C++ transport classes in PlatformIO using Git Bash and ETL patterns (such as etl::singleton) to separate BME280 polling from bus drivers.",
+                outcome: "Enabled clean I2C/SPI switching with reliable sensor telemetry and onboard LED status feedback."
             },
             {
-                id: "hytech-isolation-pcb",
-                title: "HyTech Racing BMS Isolation & Low-Voltage Hardware",
+                id: "hytech-isolation",
+                title: "HyTech Racing Isolation & LV Hardware",
                 category: "PCB Design",
-                date: "HyTech Racing (Formula SAE Electric) • Fall 2026",
+                date: "Fall 2026 • HyTech Racing",
                 image: "assets/pcb.png",
-                tags: ["Altium Designer", "Galvanic Isolation", "0603/0402 Passives", "FSAE Electric"],
-                summary: "Design and route custom printed circuit boards and standardized component libraries in Altium Designer for Georgia Tech's Formula SAE Electric racecar.",
-                problem: "High-voltage accumulator monitoring circuits in an electric racecar must communicate telemetry to low-voltage vehicle electronics without creating conductive ground loops or violating strict FSAE clearance rules.",
-                process: "Created standardized Altium schematic symbols and footprints (evaluating Molex Micro-Fit 3.0 headers, switching diodes, fast recovery rectifiers, and 0402/0603 MLCC capacitors) and routed board layouts with strict high/low-voltage keep-out zones.",
-                outcome: "Delivered rules-compliant schematic and PCB designs that maintain signal integrity and galvanic isolation across vehicle sub-systems."
+                tags: ["Altium Designer", "Isolation", "0603/0402", "FSAE"],
+                summary: "Low-voltage/isolation PCB design and standardized Altium component libraries for Formula SAE Electric.",
+                problem: "High-voltage telemetry must interface with low-voltage systems safely without ground loops or clearance violations.",
+                process: "Created standardized Altium symbols and footprints (Molex Micro-Fit 3.0, diodes, 0402/0603 MLCCs) with strict high/low-voltage keep-outs.",
+                outcome: "Delivered rules-aligned schematics and board layouts supporting galvanic isolation."
             },
             {
-                id: "autonomous-robot-car",
+                id: "robot-car",
                 title: "Autonomous Obstacle-Avoiding Robot Car",
                 category: "Hardware Prototyping",
-                date: "Autonomous Vehicle Research • 2025–2026",
-                image: "https://placehold.co/700x420/0A192F/3B82F6?text=Autonomous+Obstacle-Avoiding+Vehicle",
-                tags: ["Sensor Fusion", "Signal Processing", "Embedded Control", "Autonomous Systems"],
-                summary: "Built an autonomous robot car from scratch with a research team, combining cameras, onboard range sensors, real-time signal filtering, and embedded motor control to detect and avoid obstacles.",
-                problem: "Autonomous vehicles must perceive unpredictable environments, filter noisy camera and range-finder signals with minimal latency, and actuate steering and propulsion reliably without human intervention.",
-                process: "Worked collaboratively to integrate camera modules, proximity sensors, motor drivers, and embedded control logic from the ground up. Iteratively tuned perception thresholds, noise filtering, and steering responses through track testing to mitigate real-world sensor latency.",
-                outcome: "Delivered a working self-driving prototype capable of driving autonomously, identifying obstacles in its path, and executing clean avoidance maneuvers in real time."
+                date: "2025–2026 • Robotics Research",
+                image: "https://placehold.co/700x420/F2EFE9/555550?text=Autonomous+Robot+Car",
+                tags: ["Sensor Fusion", "Filtering", "Control"],
+                summary: "Self-driving robot car built from scratch using camera and range sensors, filtering, and motor control to avoid obstacles.",
+                problem: "Sensor noise and actuator delay can cause late or unreliable obstacle avoidance.",
+                process: "Integrated vision, range sensors, motor drivers, and control code from scratch, tuning filters and thresholds on test runs.",
+                outcome: "Demonstrated autonomous navigation with real-time obstacle detection and avoidance."
             },
             {
-                id: "fan-propelled-hovercraft",
-                title: "Arduino-Controlled Rear-Fan Hovercraft Prototype",
+                id: "hovercraft",
+                title: "Arduino Rear-Fan Hovercraft",
                 category: "Hardware Prototyping",
-                date: "Electromechanical & Embedded Build • Jan 2026",
+                date: "Jan 2026 • Electromechanical",
                 image: "assets/hovercraft.jpg",
-                tags: ["Arduino Control", "3D CAD & Ducting", "Air-Cushion Physics", "Motor Power Stage"],
-                summary: "Designed, 3D-modeled, and built an Arduino-controlled physical hovercraft prototype propelled by a rear-mounted thrust fan with an engineered air-cushion lift skirt.",
-                problem: "Achieving stable, low-friction levitation and directional propulsion requires balancing high-current battery mass and motor placement against plenum chamber air pressure and skirt seal geometry.",
-                process: "Calculated target air-cushion lift pressure and mass budgets upfront, 3D-modeled the structural fan mount and hull geometry, tested flexible skirt materials for uniform air escapement, and wired an Arduino microcontroller to regulate the rear propulsion fan and onboard power distribution.",
-                outcome: "Achieved stable air-cushion levitation and responsive forward thrust across test surfaces, demonstrating end-to-end electromechanical integration and embedded motor control."
+                tags: ["Arduino", "3D CAD", "Air Cushion", "Motors"],
+                summary: "Arduino-controlled hovercraft with a rear thrust fan and air-cushion lift skirt.",
+                problem: "Balancing battery weight, rear thrust, and skirt seal geometry is essential for steady lift.",
+                process: "Sized lift pressure and mass budgets, 3D-modeled fan mount and hull components, tested skirt seals, and wired Arduino fan control.",
+                outcome: "Achieved smooth air-cushion lift and forward thrust during testing."
             }
-            /* =================================================================
-               TEMPLATE FOR YOUR NEXT PROJECT (Uncomment & Edit When Ready!):
-               ,{
-                   id: "future-gt-project",
-                   title: "VIP / ECE 3084 Signal Processing Project",
-                   category: "Embedded C++", // Options: "PCB Design", "Embedded C++", "Hardware Prototyping"
-                   date: "Spring 2027",
-                   image: "assets/my_new_project.jpg",
-                   tags: ["DSP", "MATLAB / C++", "Oscilloscope"],
-                   summary: "1-2 sentence overview shown on the project card.",
-                   problem: "Describe the engineering problem here.",
-                   process: "Describe your design, simulation, and build process here.",
-                   outcome: "Describe the final results and metrics here."
-               }
-               ================================================================= */
         ];
 
-        // Render Project Cards into the Grid
-        function renderProjects(filterCategory = 'All') {
-            const grid = document.getElementById('projects-grid');
-            if (!grid) return;
-
-            const filtered = filterCategory === 'All'
-                ? ADDITIONAL_PROJECTS
-                : ADDITIONAL_PROJECTS.filter(p => p.category === filterCategory);
-
-            grid.innerHTML = filtered.map(project => `
-                <article class="bg-white rounded-2xl border-2 border-gtIce hover:border-gtSky shadow-md hover:shadow-xl transition-all flex flex-col justify-between overflow-hidden group">
+        function renderProjects(cat = "All") {
+            const grid = document.getElementById("projects-grid");
+            const list = cat === "All" ? PROJECTS : PROJECTS.filter(p => p.category === cat);
+            grid.innerHTML = list.map(p => `
+                <article class="proj-card">
                     <div>
-                        <div class="relative aspect-[16/10] bg-gtNavy overflow-hidden border-b border-gtIce">
-                            <img 
-                                src="${project.image}" 
-                                alt="${project.title}"
-                                onerror="this.src='https://placehold.co/700x420/0A192F/3B82F6?text=Project+Image'"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            >
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-gtNavy/90 border border-gtSky text-gtSky font-mono text-[11px] font-semibold">
-                                ${project.category}
-                            </span>
+                        <div class="proj-img">
+                            <img src="${p.image}" alt="${p.title}" onerror="this.src='https://placehold.co/700x420/F2EFE9/555550?text=Project+Image'">
                         </div>
-                        <div class="p-6">
-                            <span class="font-mono text-xs text-gtRoyal block mb-1">${project.date}</span>
-                            <h4 class="text-lg font-bold text-gtNavy group-hover:text-gtRoyal transition-colors">
-                                ${project.title}
-                            </h4>
-                            <p class="text-sm text-gtNavy/80 mt-2 line-clamp-3 leading-relaxed">
-                                ${project.summary}
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 mt-4">
-                                ${project.tags.map(tag => `
-                                    <span class="px-2.5 py-0.5 rounded bg-gtIce text-gtRoyal font-mono text-[11px] border border-gtSky/30">
-                                        ${tag}
-                                    </span>
-                                `).join('')}
+                        <div class="proj-content">
+                            <div class="proj-meta mono">${p.date} • ${p.category}</div>
+                            <h4>${p.title}</h4>
+                            <p>${p.summary}</p>
+                            <div class="tag-row mono">
+                                ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
                             </div>
                         </div>
                     </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <button 
-                            onclick="openProjectModal('${project.id}')"
-                            class="w-full py-2.5 px-4 rounded-xl bg-gtIce hover:bg-gtRoyal text-gtRoyal hover:text-white font-mono text-xs font-bold border border-gtSky/40 transition-colors flex items-center justify-center space-x-2"
-                        >
-                            <span>Read Full Case Study (Problem / Process / Outcome)</span>
-                            <span>→</span>
-                        </button>
+                    <div class="proj-action">
+                        <button class="proj-btn mono" onclick="openModal('${p.id}')">Read Case Study →</button>
                     </div>
                 </article>
-            `).join('');
+            `).join("");
         }
 
-        // Filter Button Handler
-        function filterProjects(category) {
-            renderProjects(category);
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => {
-                if (btn.getAttribute('data-filter') === category) {
-                    btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-gtNavy text-white border border-gtNavy transition-all";
-                } else {
-                    btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-gtIce text-gtRoyal hover:bg-gtRoyal hover:text-white border border-gtSky/40 transition-all";
-                }
+        function setFilter(cat) {
+            renderProjects(cat);
+            document.querySelectorAll(".filter-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.cat === cat);
             });
         }
 
-        // Open Modal for Detailed Project Case Study
-        function openProjectModal(projectId) {
-            const project = ADDITIONAL_PROJECTS.find(p => p.id === projectId);
-            if (!project) return;
-
-            document.getElementById('modal-category').textContent = `${project.category} // ${project.date}`;
-            document.getElementById('modal-title').textContent = project.title;
-            document.getElementById('modal-image').src = project.image;
-            document.getElementById('modal-problem').textContent = project.problem;
-            document.getElementById('modal-process').textContent = project.process;
-            document.getElementById('modal-outcome').textContent = project.outcome;
-
-            document.getElementById('modal-tags').innerHTML = project.tags.map(tag => `
-                <span class="px-3 py-1 rounded-md bg-gtNavy text-gtIce font-mono text-xs border border-gtSky">
-                    ${tag}
-                </span>
-            `).join('');
-
-            const modal = document.getElementById('project-modal');
-            modal.classList.remove('hidden');
+        function openLightbox(key) {
+            const item = SHOWCASE_MEDIA[key];
+            if (!item) return;
+            const sourceImg = document.getElementById(item.imgId);
+            document.getElementById("lb-title").textContent = item.title;
+            document.getElementById("lb-caption").textContent = item.caption;
+            document.getElementById("lb-img").src = sourceImg?.currentSrc || sourceImg?.src || "";
+            document.getElementById("lb-img").alt = sourceImg?.alt || item.title;
+            document.getElementById("lightbox").classList.remove("hidden");
         }
 
-        // Close Modal
-        function closeProjectModal() {
-            document.getElementById('project-modal').classList.add('hidden');
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.add("hidden");
         }
 
-        // Switch Discovery Project Media Tabs (PCB / Schematic / Photo / Video)
-        function switchDiscoveryMedia(tabName) {
-            const panels = ['pcb', 'schematic', 'photo', 'video'];
-            panels.forEach(p => {
-                const panelEl = document.getElementById(`media-${p}`);
-                const tabEl = document.getElementById(`tab-${p}`);
-                if (!panelEl || !tabEl) return;
-                if (p === tabName) {
-                    panelEl.classList.remove('hidden');
-                    tabEl.className = "discovery-tab bg-gtSky text-gtNavy font-bold py-2 px-3 rounded-lg border border-gtSky transition-all text-left";
-                } else {
-                    panelEl.classList.add('hidden');
-                    tabEl.className = "discovery-tab bg-gtRoyal/60 text-gtIce hover:bg-gtRoyal py-2 px-3 rounded-lg border border-gtSky/40 transition-all text-left";
-                }
+        function openModal(id) {
+            const p = PROJECTS.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById("m-cat").textContent = `${p.category} • ${p.date}`;
+            document.getElementById("m-title").textContent = p.title;
+            document.getElementById("m-img").src = p.image;
+            document.getElementById("m-problem").textContent = p.problem;
+            document.getElementById("m-process").textContent = p.process;
+            document.getElementById("m-outcome").textContent = p.outcome;
+            document.getElementById("m-tags").innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
+            document.getElementById("modal").classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("modal").classList.add("hidden");
+        }
+
+        function switchMedia(name) {
+            ["pcb", "schematic", "photo", "video"].forEach(k => {
+                document.getElementById(`panel-${k}`).classList.toggle("hidden", k !== name);
+                document.getElementById(`tab-${k}`).classList.toggle("active", k === name);
             });
         }
 
-        // Copy 30-Second Elevator Pitch to Clipboard (iframe-safe)
         function copyPitch() {
-            const pitchText = document.getElementById('elevator-pitch-text').innerText;
-            const tempInput = document.createElement('textarea');
-            tempInput.value = pitchText;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            const btn = document.getElementById('copy-pitch-btn');
-            const originalText = btn.textContent;
-            btn.textContent = "✓ Copied to Clipboard!";
-            btn.classList.add('bg-gtSky', 'text-gtNavy');
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.classList.remove('bg-gtSky', 'text-gtNavy');
-            }, 2200);
+            const text = document.getElementById("pitch-quote").innerText;
+            navigator.clipboard?.writeText(text).catch(() => {});
+            const btn = document.getElementById("copy-btn");
+            btn.textContent = "✓ Copied";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1800);
         }
 
-        // Mobile Navigation Menu Toggle
-        document.addEventListener('DOMContentLoaded', () => {
-            renderProjects('All');
+        document.addEventListener("DOMContentLoaded", () => {
+            renderProjects("All");
+            const toggle = document.getElementById("mobile-toggle");
+            const nav = document.getElementById("mobile-nav");
+            toggle?.addEventListener("click", () => nav.classList.toggle("open"));
+            document.querySelectorAll(".m-link").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
 
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            if (mobileBtn && mobileMenu) {
-                mobileBtn.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                });
-                document.querySelectorAll('.mobile-nav-link').forEach(link => {
-                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-                });
-            }
-
-            // Close modal when clicking backdrop
-            const modal = document.getElementById('project-modal');
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeProjectModal();
+            const modal = document.getElementById("modal");
+            const lightbox = document.getElementById("lightbox");
+            modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+            lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+            document.addEventListener("keydown", e => {
+                if (e.key === "Escape") {
+                    closeModal();
+                    closeLightbox();
+                }
             });
         });
+
+        (() => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            const canvas = document.getElementById("bg-canvas");
+            const ctx = canvas.getContext("2d");
+            const pointer = { x: -9999, y: -9999, radius: 150 };
+            const points = [];
+            const spacing = 64;
+            const linkDist = 92;
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const docHeight = Math.max(
+                    document.body.scrollHeight,
+                    document.documentElement.scrollHeight
+                );
+                canvas.style.height = `${docHeight}px`;
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = docHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                points.length = 0;
+                const cols = Math.ceil(window.innerWidth / spacing) + 1;
+                const rows = Math.ceil(docHeight / spacing) + 1;
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const baseX = c * spacing;
+                        const baseY = r * spacing;
+                        points.push({ baseX, baseY, x: baseX, y: baseY, active: false });
+                    }
+                }
+            }
+
+            window.addEventListener("resize", resize);
+            window.addEventListener("load", resize);
+            window.addEventListener("mousemove", (e) => {
+                pointer.x = e.pageX;
+                pointer.y = e.pageY;
+            });
+            window.addEventListener("mouseleave", () => {
+                pointer.x = -9999;
+                pointer.y = -9999;
+            });
+
+            function tick(now) {
+                const docHeight = canvas.height / Math.min(window.devicePixelRatio || 1, 2);
+                ctx.clearRect(0, 0, window.innerWidth, docHeight);
+
+                const activePoints = [];
+
+                for (const p of points) {
+                    const driftX = Math.cos(now * 0.001 + p.baseY * 0.02) * 3;
+                    const driftY = Math.sin(now * 0.001 + p.baseX * 0.02) * 3;
+                    const targetX = p.baseX + driftX;
+                    const targetY = p.baseY + driftY;
+
+                    const dx = pointer.x - targetX;
+                    const dy = pointer.y - targetY;
+                    const dist = Math.hypot(dx, dy);
+
+                    let pullX = 0;
+                    let pullY = 0;
+                    p.active = dist < pointer.radius;
+                    if (p.active && dist > 0) {
+                        const strength = (1 - dist / pointer.radius) * 10;
+                        pullX = (dx / dist) * strength;
+                        pullY = (dy / dist) * strength;
+                    }
+
+                    p.x += (targetX + pullX - p.x) * 0.12;
+                    p.y += (targetY + pullY - p.y) * 0.12;
+
+                    if (p.active) activePoints.push(p);
+                }
+
+                ctx.lineWidth = 1;
+                for (let i = 0; i < activePoints.length; i++) {
+                    const a = activePoints[i];
+                    for (let j = i + 1; j < activePoints.length; j++) {
+                        const b = activePoints[j];
+                        const d = Math.hypot(a.x - b.x, a.y - b.y);
+                        if (d < linkDist) {
+                            const alpha = (1 - d / linkDist) * 0.35;
+                            ctx.strokeStyle = `rgba(154, 114, 24, ${alpha.toFixed(3)})`;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                for (const p of points) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.active ? 2 : 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = p.active ? "#9A7218" : "rgba(17, 17, 17, 0.18)";
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(tick);
+            }
+
+            resize();
+            requestAnimationFrame(tick);
+        })();
     </script>
 </body>
 </html>
